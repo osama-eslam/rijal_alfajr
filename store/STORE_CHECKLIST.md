@@ -7,9 +7,9 @@
 1. Have a qualified person review all religious content (`lib/data/adhkar_repository.dart`, daily messages, alarm dua).
 2. Android AdMob ids are real (in `lib/core/ad_config.dart` + Android App ID in the manifest). They are used ONLY in builds made with `--dart-define=REAL_ADS=true` (the release AAB). The test APK always shows Google test ads — never tap real ads on your own phone.
    Release command (from `W:\`): `flutter build appbundle --release --dart-define=REAL_ADS=true`
-3. Replace `PLACEHOLDER_EMAIL` in `store/privacy_policy.html` and `lib/core/constants.dart`; host the privacy page (GitHub Pages / Google Sites) and keep the URL.
+3. Replace `osamaeldeep113@gmail.com` in `store/privacy_policy.html` and `lib/core/constants.dart`; host the privacy page (GitHub Pages / Google Sites) and keep the URL.
 4. Test on a real phone: "Alarms → Test alarm in 10 seconds" with the screen locked, then a real Fajr alarm.
-5. Capture screenshots from the test APK (Home, Check-in, Alarms, Quran reader, Adhkar, Stats) — phone 1080×1920 or larger, 2–8 per language.
+5. Screenshots are ready in `store/graphics/screenshots/ar` and `/en` (6 each, 1080×1920). To redo them: build with `--dart-define=DEMO_DATA=true`, capture 1080×2400 shots named `ar_home.png`… into a folder, run `python -I tool/store_frames.py <folder>`.
 
 ## 0.05 Quran recitation (online)
 - Double-tap an ayah streams that ayah from everyayah.com (Husary, Minshawi, Alafasy, Abdul Basit). Before release, confirm the usage terms for streaming these recitations in an ad-supported app (contact the site / rights holders) and keep the "Recitations stream from everyayah.com" credit visible in Settings. If in doubt, remove reciters you cannot confirm from `Reciter.all` in `lib/core/constants.dart`.
@@ -21,7 +21,7 @@ c. After the app is published, AdMob → Apps → link the app to its Google Pla
 d. Later: create the iOS app + iOS ad units (banner, rewarded, interstitial) in AdMob and send me the ids — I'll put them in `ad_config.dart` (marked `REPLACE_ME_IOS`) and the iOS App ID in `Info.plist`.
 
 ## 1. Google Play (Android)
-1. Approve the test APK → ask me to create the release keystore + `key.properties` and build `app-release.aab`. **Back up the keystore and passwords in two safe places.**
+1. Release bundle: `build/app/outputs/bundle/release/app-release.aab` (signed with the upload key `android/keystore/upload-keystore.jks`, passwords in `android/key.properties`). **Back up BOTH files in two safe places (not in git).** Rebuild: from `W:\` run `flutter build appbundle --release --dart-define=REAL_ADS=true` (bump `version:` in pubspec.yaml for every upload). Keep Play App Signing ON when you create the app.
 2. Play Console → Create app (name, default language Arabic, App, Free).
 3. Store listing: texts from `store/listing_ar.md` + `listing_en.md`; icon `store/graphics/icon_512.png`; feature graphic `store/graphics/feature_graphic_1024x500.png`; screenshots.
 4. App content:

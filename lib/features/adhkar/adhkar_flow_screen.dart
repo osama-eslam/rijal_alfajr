@@ -99,7 +99,8 @@ class _AdhkarFlowScreenState extends State<AdhkarFlowScreen> {
           ),
           Padding(
             padding: const EdgeInsets.all(Space.md),
-            child: Text('${_index + 1} / ${widget.items.length}', style: Theme.of(context).textTheme.labelLarge),
+            child: Text('${_index + 1} / ${widget.items.length}',
+                textDirection: TextDirection.ltr, style: Theme.of(context).textTheme.labelLarge),
           ),
         ],
       ),

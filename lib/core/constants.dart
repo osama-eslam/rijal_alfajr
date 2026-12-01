@@ -4,7 +4,7 @@
 class AppConstants {
   AppConstants._();
 
-  static const String appId = 'com.obsidianwolves.rijalalfajr';
+  static const String appId = 'com.obsidianwolves.rijal_alfajr'; // Android (Play); iOS bundle id has no "_"
   static const String nameAr = 'رجال الفجر';
   static const String nameEn = 'Rijal Al-Fajr';
 
@@ -25,7 +25,7 @@ class AppConstants {
   static const double mosqueRadiusMeters = 200;
   static const int earlyCheckinMinutes = 30;
 
-  static const String supportEmail = 'PLACEHOLDER_EMAIL';
+  static const String supportEmail = 'osamaeldeep113@gmail.com';
   static const String tanzilUrl = 'https://tanzil.net';
   static const String nearestMosqueUrl = 'https://www.google.com/maps/search/?api=1&query=mosque';
 }

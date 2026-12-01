@@ -83,6 +83,8 @@ class AdsService {
   }
 
   Future<void> start() async {
+    // No ads in the store-screenshot build.
+    if (const bool.fromEnvironment('DEMO_DATA')) return;
     if (ready.value || _starting || kIsWeb || !(Platform.isAndroid || Platform.isIOS)) return;
     _starting = true;
     try {

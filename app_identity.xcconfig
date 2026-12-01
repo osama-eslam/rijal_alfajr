@@ -1,4 +1,8 @@
-// SINGLE source of the app id. Read by android/app/build.gradle.kts (as a
+// SINGLE source of the app ids. Read by android/app/build.gradle.kts (as a
 // properties file) and included by ios/Flutter/*.xcconfig.
+// Apple bundle ids cannot contain "_", so Android and iOS differ:
+//   Android (registered on Google Play): com.obsidianwolves.rijal_alfajr
+//   iOS bundle id:                       com.obsidianwolves.rijalalfajr
 // Also update AppConstants.appId in lib/core/constants.dart (display only).
 APP_ID = com.obsidianwolves.rijalalfajr
+ANDROID_APP_ID = com.obsidianwolves.rijal_alfajr

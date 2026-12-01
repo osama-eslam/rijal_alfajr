@@ -11,7 +11,7 @@ plugins {
 val identity = Properties().apply {
     FileInputStream(rootProject.file("../app_identity.xcconfig")).use { load(it) }
 }
-val appId: String = identity.getProperty("APP_ID").trim()
+val appId: String = identity.getProperty("ANDROID_APP_ID").trim()
 
 // Release signing (created after the test APK is approved). Falls back to debug keys.
 val keystoreProperties = Properties()

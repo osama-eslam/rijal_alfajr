@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/ad_config.dart';
 import '../../core/constants.dart';
 import '../../core/design_system/components.dart';
 import '../../core/design_system/tokens.dart';
@@ -277,9 +278,9 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: Space.md),
           Text('${AppConstants.nameAr} · ${AppConstants.nameEn}', textAlign: TextAlign.center, style: t.bodySmall),
           const Center(child: AdBanner()),
-          // TEMPORARY sound lab — remove before release.
-          SectionHeader(l.soundLab, icon: Icons.graphic_eq_rounded),
-          group([
+          // TEMPORARY sound lab — hidden in release (REAL_ADS) builds.
+          if (!AdConfig.useRealAds) SectionHeader(l.soundLab, icon: Icons.graphic_eq_rounded),
+          if (!AdConfig.useRealAds) group([
             for (final snd in AlarmSound.all)
               _SoundRow(label: l.soundName(snd.id), asset: snd.asset),
             for (var i = 0; i < AyahVoice.all.length; i++)
