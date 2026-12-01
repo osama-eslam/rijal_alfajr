@@ -393,6 +393,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String soundName(String id) {
     String _temp0 = intl.Intl.selectLogic(id, {
+      'adhan_random': 'الأذان — صوت مختلف كل مرة',
       'adhan1': 'الأذان — الصوت الأول',
       'adhan2': 'الأذان — الصوت الثاني',
       'adhan3': 'الأذان — الصوت الثالث',
@@ -1198,6 +1199,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stop => 'إيقاف';
+
+  @override
+  String get splashTagline => 'استيقظ للفجر… وامشِ إلى النور';
 
   @override
   String get empty => 'لا شيء هنا بعد';

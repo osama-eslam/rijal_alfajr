@@ -3,7 +3,6 @@ import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/design_system/components.dart';
 import '../../core/design_system/nav_icons.dart';
 import '../../core/design_system/tokens.dart';
 import '../../core/l10n.dart';
@@ -56,14 +55,12 @@ class _AppShellState extends State<AppShell> {
         _visited.add(index);
         const pages = [HomeScreen(), QuranIndexScreen(), AdhkarHubScreen(), AlarmsScreen(), StatsScreen()];
         return Scaffold(
-          body: AppBackground(
-            child: IndexedStack(
-              index: index,
-              children: [
-                for (var i = 0; i < pages.length; i++)
-                  TickerMode(enabled: i == index, child: _visited.contains(i) ? pages[i] : const SizedBox.shrink()),
-              ],
-            ),
+          body: IndexedStack(
+            index: index,
+            children: [
+              for (var i = 0; i < pages.length; i++)
+                TickerMode(enabled: i == index, child: _visited.contains(i) ? pages[i] : const SizedBox.shrink()),
+            ],
           ),
           bottomNavigationBar: _NavBar(index: index),
         );
@@ -88,7 +85,7 @@ class _NavBar extends StatelessWidget {
       (NavGlyph.stats, l.navStats),
     ];
     return ColoredBox(
-      color: c.bgBottom,
+      color: Colors.transparent,
       child: SafeArea(
         top: false,
         child: Padding(

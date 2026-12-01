@@ -112,7 +112,7 @@ def tone(pattern, seconds=20.0, step=0.5, decay=2.2, pad=None):
     res = []
     for i, x in enumerate(out):
         t = i / RATE
-        ramp = 0.08 + 0.92 * min(1.0, t / (seconds * 0.85)) ** 1.5  # very soft rise
+        ramp = 0.35 + 0.65 * min(1.0, t / (seconds * 0.5))  # audible start, rises to full
         fade = min(1.0, (seconds - t) / 0.4)
         res.append(x / peak * ramp * fade * 0.95)
     return res
@@ -252,5 +252,5 @@ def build_art():
 if __name__ == '__main__':
     build_quran_meta()
     build_audio()
-    build_art()
+    # Icon/splash art now lives in tool/generate_icon.py
     sys.exit(0)

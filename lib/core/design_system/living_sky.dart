@@ -211,7 +211,7 @@ class SkyPainter extends CustomPainter {
       canvas.drawCircle(c, 19, Paint()..color = const Color(0xFFFFE9B5).withValues(alpha: 0.3));
       canvas.drawCircle(c, 12, Paint()..color = const Color(0xFFFFF1C9));
     } else {
-      final c = Offset(size.width * 0.8, size.height * 0.2 - off * 0.2);
+      final c = Offset(size.width * 0.88, size.height * 0.42 - off * 0.2);
       final moon = Path()..addOval(Rect.fromCircle(center: c, radius: 18));
       final cut = Path()..addOval(Rect.fromCircle(center: c.translate(8, -5), radius: 16));
       canvas.drawCircle(c, 34, Paint()..color = const Color(0xFFF2B84B).withValues(alpha: 0.08));

@@ -13,6 +13,7 @@ import 'features/alarm_screen/alarm_ring_screen.dart';
 import 'features/home/app_shell.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'features/quran/wird_screen.dart';
+import 'features/splash/intro_splash.dart';
 import 'services/ads_service.dart';
 import 'services/notification_service.dart';
 import 'state/app_state.dart';
@@ -34,6 +35,7 @@ class _RijalAppState extends State<RijalApp> with WidgetsBindingObserver {
   late final WirdController wird = WirdController(widget.store);
   final List<StreamSubscription<dynamic>> _subs = [];
   bool _ringOpen = false;
+  bool _introDone = !SettingsController.platformEnabled; // tests skip the intro
 
   @override
   void initState() {
@@ -123,7 +125,15 @@ class _RijalAppState extends State<RijalApp> with WidgetsBindingObserver {
                 child: child!,
               );
             },
-            home: s.settings.onboardingDone ? const AppShell() : const OnboardingScreen(),
+            home: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 700),
+              switchInCurve: Curves.easeOutCubic,
+              child: !_introDone
+                  ? IntroSplash(key: const ValueKey('intro'), onDone: () => setState(() => _introDone = true))
+                  : s.settings.onboardingDone
+                      ? const AppShell(key: ValueKey('shell'))
+                      : const OnboardingScreen(key: ValueKey('onboarding')),
+            ),
           );
         },
       ),

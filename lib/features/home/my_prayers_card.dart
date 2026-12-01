@@ -7,9 +7,10 @@ import '../../core/design_system/components.dart';
 import '../../core/design_system/tokens.dart';
 import '../../core/l10n.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/utils/dates.dart';
 import '../../data/adhkar_repository.dart';
 import '../../data/models/prayer.dart';
+import '../../core/design_system/celebration.dart';
+import '../../services/ads_service.dart';
 import '../../services/system_channel.dart';
 import '../../state/app_state.dart';
 import '../checkin/checkin_flow.dart';
@@ -31,7 +32,6 @@ class MyPrayersCard extends StatelessWidget {
     final entries = {for (final p in PrayerX.obligatory) p: progress.entry(now, p)};
     final done = entries.values.where((e) => e.prayed).length;
     final anyMissed = entries.values.any((e) => e.missed);
-    final voice = AyahVoice.forDay(Dates.dayIndex(now));
 
     final message = done == 5
         ? l.myPrayersAll
@@ -87,7 +87,7 @@ class MyPrayersCard extends StatelessWidget {
                       icon: Icon(Icons.play_arrow_rounded, color: c.accent),
                       onPressed: () {
                         HapticFeedback.selectionClick();
-                        SystemChannel.playAsset(voice.asset);
+                        SystemChannel.playAsset(AyahVoice.random().asset);
                       },
                     ),
                   ),
@@ -140,6 +140,13 @@ class _PrayerCheckRow extends StatelessWidget {
       }
       HapticFeedback.mediumImpact();
       await progress.setPrayer(now, prayer, PrayerEntry(status: PrayerStatus.onTime, at: now));
+      final all = PrayerX.obligatory.every((p) => progress.entry(now, p).prayed);
+      if (all && context.mounted) {
+        // Completing the day: a child recites {إن الصلاة كانت على المؤمنين كتابا موقوتا}.
+        SystemChannel.playAsset(AyahVoice.random().asset);
+        AdsService.instance.lastCelebration = DateTime.now();
+        await showCelebration(context, title: context.l.myPrayersAll, body: '﴿${PrayerAyah.text}﴾');
+      }
     } else {
       HapticFeedback.lightImpact();
       await progress.setPrayer(now, prayer, entry.missed ? const PrayerEntry() : PrayerEntry(status: PrayerStatus.missed, at: now));

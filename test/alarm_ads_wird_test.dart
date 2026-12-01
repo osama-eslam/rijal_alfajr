@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rijal_alfajr/core/constants.dart';
 import 'package:rijal_alfajr/core/utils/dates.dart';
 import 'package:rijal_alfajr/data/models/prayer.dart';
 import 'package:rijal_alfajr/data/models/quran_models.dart';
@@ -59,6 +60,18 @@ void main() {
       final chain = notifs.where((p) => p.kind == PlanKind.chain).toList();
       expect(chain.take(5).map((c) => c.at.minute).toList(), [30, 31, 32, 33, 34]);
       expect(chain.every((c) => NotifIds.isScheduledRange(c.id)), isTrue);
+    });
+
+    test('random adhan: a real adhan voice, varied across alarms, stable per alarm', () {
+      final ids = [for (var d = 0; d < 14; d++) for (final p in [Prayer.fajr, Prayer.asr, Prayer.maghrib]) AlarmPlanner.alarmId(DateTime(2026, 1, 1 + d), p)];
+      final picked = ids.map((id) => AlarmSound.resolve(AlarmSound.randomAdhanId, id).id).toList();
+      expect(picked.every((id) => id.startsWith('adhan') && id != AlarmSound.randomAdhanId), isTrue);
+      expect(picked.toSet().length, 3);
+      expect(AlarmSound.resolve(AlarmSound.randomAdhanId, ids.first).id, picked.first);
+      expect(AlarmSound.resolve('chime', 5).id, 'chime');
+      expect(AppSettings().alarmFor(Prayer.fajr).sound, AlarmSound.randomAdhanId);
+      expect(AlarmSound.snoozeTone.adhan, isFalse);
+      expect({for (var i = 0; i < 30; i++) AyahVoice.pick(i).id}.length, 3);
     });
 
     test('alarm ids encode prayer and snooze count', () {

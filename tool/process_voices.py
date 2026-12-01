@@ -101,7 +101,7 @@ def hall_ir(seconds, seed):
     return np.stack(out)
 
 
-def process(path, rt, wet, seed):
+def process(path, rt, wet, seed, target_db=-14.0):
     y, _ = librosa.load(path, sr=SR, mono=True)
     b, a = signal.butter(4, 85 / (SR / 2), 'high')
     y = signal.filtfilt(b, a, y)
@@ -125,8 +125,8 @@ def process(path, rt, wet, seed):
     mix = (1 - wet) * st + wet * rev * 1.4
     # loudness to ~ -14 dBFS RMS, then soft limiter at -1 dBFS
     rms = np.sqrt(np.mean(mix ** 2))
-    mix *= 10 ** (-14 / 20) / (rms + 1e-9)
-    ceiling = 10 ** (-1 / 20)
+    mix *= 10 ** (target_db / 20) / (rms + 1e-9)
+    ceiling = 10 ** (-0.5 / 20)
     mix = np.tanh(mix / ceiling) * ceiling
     fade = int(0.6 * SR)
     mix[:, -fade:] *= np.linspace(1, 0, fade)
@@ -148,7 +148,8 @@ def main(raw):
     for d in dirs.values():
         os.makedirs(d, exist_ok=True)
     for i, (src, (oid, rt, wet)) in enumerate(JOBS.items()):
-        out = process(os.path.join(raw, src), rt, wet, seed=11 + i)
+        # adhans are alarm sounds: mastered loud (-10 dBFS RMS); children softer (-12).
+        out = process(os.path.join(raw, src), rt, wet, seed=11 + i, target_db=-10.0 if oid.startswith('adhan') else -12.0)
         wav = os.path.join(tmp, oid + '.wav')
         sf.write(wav, out, SR, subtype='PCM_24')
         ff('-i', wav, '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', os.path.join(dirs['m4a'], oid + '.m4a'))

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../design_system/components.dart';
 import '../design_system/tokens.dart';
 
 enum AppThemeChoice { system, light, dark, sepia }
@@ -129,7 +130,12 @@ class AppTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
-      scaffoldBackgroundColor: colors.bgBottom,
+      // Pages are transparent: every route paints AppBackground behind itself.
+      scaffoldBackgroundColor: Colors.transparent,
+      pageTransitionsTheme: const PageTransitionsTheme(builders: {
+        TargetPlatform.android: BackdropPageTransitionsBuilder(),
+        TargetPlatform.iOS: BackdropPageTransitionsBuilder(),
+      }),
       fontFamily: TypeScale.ui,
       textTheme: text,
       extensions: [colors],
@@ -185,7 +191,8 @@ class AppTheme {
         hintStyle: text.bodyMedium?.copyWith(color: colors.muted),
       ),
       switchTheme: SwitchThemeData(
-        thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? Colors.white : colors.muted),
+        thumbColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected) ? Colors.white : (colors.isDarkSurface ? Colors.white.withValues(alpha: 0.75) : colors.muted)),
         trackColor: WidgetStateProperty.resolveWith(
             (s) => s.contains(WidgetState.selected) ? colors.accent : colors.cardBorder.withValues(alpha: 0.6)),
         trackOutlineColor: WidgetStateProperty.all(Colors.transparent),

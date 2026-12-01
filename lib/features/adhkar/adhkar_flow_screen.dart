@@ -158,11 +158,22 @@ class _DhikrCard extends StatelessWidget {
                                 textDirection: TextDirection.rtl,
                                 style: TextStyle(fontFamily: TypeScale.quran, fontSize: 20, color: c.muted)),
                           ),
+                        if (text.length < 40)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: Space.md),
+                            child: Icon(Icons.auto_awesome_rounded, color: c.accent.withValues(alpha: 0.6), size: 28),
+                          ),
                         Text(
                           text,
                           textAlign: TextAlign.center,
                           textDirection: TextDirection.rtl,
-                          style: TextStyle(fontFamily: TypeScale.quran, fontSize: isQuran ? 24 : 23, height: 2, color: c.quranInk),
+                          style: TextStyle(
+                            fontFamily: TypeScale.quran,
+                            // short adhkar (e.g. 33× tasbih) are shown large and clear
+                            fontSize: text.length < 40 ? 40 : (text.length < 160 ? 26 : 23),
+                            height: 2,
+                            color: c.quranInk,
+                          ),
                         ),
                         const SizedBox(height: Space.md),
                         Text(

@@ -170,7 +170,7 @@
   },
   "minutesBeforeAdhan": "قبل الأذان بـ",
   "sound": "النغمة",
-  "soundName": "{id, select, adhan1{الأذان — الصوت الأول} adhan2{الأذان — الصوت الثاني} adhan3{الأذان — الصوت الثالث} dawn{فجر هادئ} breeze{نسيم} chime{أجراس} other{نغمة}}",
+  "soundName": "{id, select, adhan_random{الأذان — صوت مختلف كل مرة} adhan1{الأذان — الصوت الأول} adhan2{الأذان — الصوت الثاني} adhan3{الأذان — الصوت الثالث} dawn{فجر هادئ} breeze{نسيم} chime{أجراس} other{نغمة}}",
   "@soundName": {
     "placeholders": {
       "id": {
@@ -695,6 +695,7 @@
   },
   "play": "تشغيل",
   "stop": "إيقاف",
+  "splashTagline": "استيقظ للفجر… وامشِ إلى النور",
   "empty": "لا شيء هنا بعد",
   "supportTitle": "ادعم التطبيق",
   "supportBody": "شاهد إعلانًا قصيرًا لإخفاء الإعلانات 24 ساعة",

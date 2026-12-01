@@ -398,6 +398,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String soundName(String id) {
     String _temp0 = intl.Intl.selectLogic(id, {
+      'adhan_random': 'Adhan — a different voice each time',
       'adhan1': 'Adhan — voice 1',
       'adhan2': 'Adhan — voice 2',
       'adhan3': 'Adhan — voice 3',
@@ -1211,6 +1212,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stop => 'Stop';
+
+  @override
+  String get splashTagline => 'Wake for Fajr… walk toward the light';
 
   @override
   String get empty => 'Nothing here yet';

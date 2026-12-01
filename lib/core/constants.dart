@@ -41,7 +41,11 @@ class AlarmSound {
   final bool adhan;
   String get iosFile => asset.endsWith('.wav') ? asset.split('/').last : '$id.caf';
 
+  /// Special id: a different family adhan voice for each alarm.
+  static const String randomAdhanId = 'adhan_random';
+
   static const List<AlarmSound> all = [
+    AlarmSound(randomAdhanId, 'assets/audio/adhan1.m4a', adhan: true),
     AlarmSound('adhan1', 'assets/audio/adhan1.m4a', adhan: true),
     AlarmSound('adhan2', 'assets/audio/adhan2.m4a', adhan: true),
     AlarmSound('adhan3', 'assets/audio/adhan3.m4a', adhan: true),
@@ -50,8 +54,22 @@ class AlarmSound {
     AlarmSound('chime', 'assets/audio/chime.wav'),
   ];
 
+  static List<AlarmSound> get adhans => all.where((s) => s.adhan && s.id != randomAdhanId).toList();
+
+  /// The regular (non-adhan) tone used for the 2nd ring after a snooze: loud, but calm.
+  static const AlarmSound snoozeTone = AlarmSound('dawn', 'assets/audio/dawn.wav');
+
   static AlarmSound byId(String id) =>
-      all.firstWhere((s) => s.id == id, orElse: () => all.first);
+      all.firstWhere((s) => s.id == id, orElse: () => all[1]);
+
+  /// Resolves the configured sound for one alarm. "Random adhan" picks a voice
+  /// from [seed] (the alarm id) so it differs by day and prayer, yet stays the
+  /// same if the schedule is rebuilt.
+  static AlarmSound resolve(String id, int seed) {
+    if (id != randomAdhanId) return byId(id);
+    final list = adhans;
+    return list[(seed * 2654435761 >> 7).abs() % list.length];
+  }
 }
 
 /// Children reciting {إِنَّ ٱلصَّلَوٰةَ كَانَتْ عَلَى ٱلْمُؤْمِنِينَ كِتَٰبًا مَّوْقُوتًا}
@@ -65,6 +83,8 @@ class AyahVoice {
 
   static const List<AyahVoice> all = [AyahVoice('ayah_kid1'), AyahVoice('ayah_kid2'), AyahVoice('ayah_kid3')];
 
-  /// Rotates the three children's voices day by day.
-  static AyahVoice forDay(int dayIndex) => all[dayIndex % all.length];
+  /// A different child's voice each time (deterministic per [seed]).
+  static AyahVoice pick(int seed) => all[(seed * 2654435761 >> 7).abs() % all.length];
+
+  static AyahVoice random() => all[DateTime.now().microsecondsSinceEpoch % all.length];
 }

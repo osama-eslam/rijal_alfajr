@@ -396,25 +396,6 @@ class _TimelineItem extends StatelessWidget {
                   color: past ? c.muted : c.ink,
                   fontFeatures: const [FontFeature.tabularFigures()],
                 )),
-            const SizedBox(height: 4),
-            if (prayer == Prayer.sunrise)
-              const SizedBox(height: 12)
-            else if (entry.prayed)
-              Icon(
-                entry.mosqueOnTime || entry.congregation ? Icons.mosque_rounded : Icons.check_circle_rounded,
-                size: 14,
-                color: entry.status == PrayerStatus.late ? c.muted : c.success,
-              )
-            else
-              Container(
-                width: 7,
-                height: 7,
-                margin: const EdgeInsets.all(2.5),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: past ? Palette.rose.withValues(alpha: 0.7) : c.cardBorder,
-                ),
-              ),
           ],
         ),
       ),

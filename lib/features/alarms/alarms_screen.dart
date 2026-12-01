@@ -10,6 +10,7 @@ import '../../core/theme/app_theme.dart';
 import '../../data/models/prayer.dart';
 import '../../data/models/settings.dart';
 import '../../services/alarm_service.dart';
+import '../../services/system_channel.dart';
 import '../../state/app_state.dart';
 import 'diagnostics_screen.dart';
 
@@ -232,18 +233,23 @@ class AlarmConfigCard extends StatelessWidget {
                         ],
                       ),
                       if (!compact) ...[
-                        Wrap(
-                          spacing: Space.xs,
-                          runSpacing: Space.xs,
-                          children: [
-                            for (final snd in AlarmSound.all)
-                              AppChip(
-                                icon: Icons.music_note_rounded,
-                                label: l.soundName(snd.id),
-                                selected: cfg.sound == snd.id,
-                                onTap: () => set(cfg.copyWith(sound: snd.id)),
-                              ),
-                          ],
+                        Material(
+                          color: c.accent.withValues(alpha: 0.1),
+                          borderRadius: Radii.chip,
+                          child: ListTile(
+                            leading: Icon(AlarmSound.byId(cfg.sound).adhan ? Icons.mosque_rounded : Icons.music_note_rounded),
+                            title: Text(l.sound, style: t.bodySmall),
+                            subtitle: Text(l.soundName(cfg.sound), style: t.titleSmall?.copyWith(color: c.accent)),
+                            trailing: const Icon(Icons.expand_more_rounded),
+                            onTap: () async {
+                              final picked = await showModalBottomSheet<String>(
+                                context: context,
+                                builder: (ctx) => _SoundPicker(selected: cfg.sound),
+                              );
+                              SystemChannel.stopAsset();
+                              if (picked != null) set(cfg.copyWith(sound: picked));
+                            },
+                          ),
                         ),
                         const SizedBox(height: Space.xs),
                         Row(
@@ -273,6 +279,60 @@ class AlarmConfigCard extends StatelessWidget {
                     ],
                   ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+
+/// Ordered sound list with a preview button for each voice.
+class _SoundPicker extends StatelessWidget {
+  const _SoundPicker({required this.selected});
+  final String selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final c = AppColors.of(context);
+    return SafeArea(
+      child: ListView(
+        shrinkWrap: true,
+        padding: const EdgeInsets.fromLTRB(Space.md, 0, Space.md, Space.md),
+        children: [
+          Text(l.sound, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: Space.sm),
+          for (final snd in AlarmSound.all)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Space.xs),
+              child: GlassCard(
+                padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: 2),
+                onTap: () => Navigator.pop(context, snd.id),
+                child: Row(
+                  children: [
+                    Icon(
+                      snd.id == selected ? Icons.radio_button_checked_rounded : Icons.radio_button_off_rounded,
+                      color: snd.id == selected ? c.accent : c.muted,
+                    ),
+                    const SizedBox(width: Space.sm),
+                    Icon(snd.adhan ? Icons.mosque_rounded : Icons.music_note_rounded, size: 20, color: c.accent),
+                    const SizedBox(width: Space.xs),
+                    Expanded(child: Text(l.soundName(snd.id), style: Theme.of(context).textTheme.titleSmall)),
+                    if (snd.id == AlarmSound.randomAdhanId)
+                      Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Icon(Icons.shuffle_rounded, color: c.accent),
+                      )
+                    else
+                      IconButton(
+                        tooltip: l.play,
+                        icon: Icon(Icons.play_circle_fill_rounded, color: c.accent),
+                        onPressed: () => SystemChannel.playAsset(snd.asset),
+                      ),
+                  ],
+                ),
+              ),
+            ),
         ],
       ),
     );

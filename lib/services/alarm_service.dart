@@ -170,11 +170,11 @@ class AlarmService {
       AlarmSettings(
         id: id,
         dateTime: at,
-        assetAudioPath: AlarmSound.byId(cfg.sound).asset,
+        assetAudioPath: AlarmSound.resolve(cfg.sound, id).asset,
         loopAudio: true,
         vibrate: cfg.vibrate,
-        volume: 0.9,
-        fadeDuration: 12,
+        volume: 1.0, // the adhan should be clearly loud
+        fadeDuration: 3,
         warningNotificationOnKill: Platform.isIOS,
         androidFullScreenIntent: true,
         notificationSettings: NotificationSettings(title: title, body: body, stopButton: stop),
@@ -206,7 +206,8 @@ class AlarmService {
       }
       if (Platform.isIOS) await Alarm.setWarningNotificationOnKill(texts.killTitle, texts.killBody);
       for (final a in alarms) {
-        final same = existing.where((e) => e.id == a.id && e.dateTime == a.at && e.assetAudioPath == AlarmSound.byId(a.config!.sound).asset && e.vibrate == a.config!.vibrate);
+        final same = existing.where((e) =>
+            e.id == a.id && e.dateTime == a.at && e.assetAudioPath == AlarmSound.resolve(a.config!.sound, a.id).asset && e.vibrate == a.config!.vibrate && e.volume == 1.0);
         if (same.isNotEmpty) continue;
         final name = texts.prayerName(a.prayer);
         await Alarm.set(
@@ -235,13 +236,13 @@ class AlarmService {
               body: texts.alarmBody(formatTime(item.adhan)),
               channel: NotificationService.channelReminders,
               channelName: texts.channelReminders,
-              iosSound: AlarmSound.byId(item.config!.sound).iosFile,
+              iosSound: AlarmSound.resolve(item.config!.sound, (item.id - NotifIds.chainBase) ~/ 10).iosFile,
               timeSensitive: true,
               payload: 'alarm:${(item.id - NotifIds.chainBase) ~/ 10}',
             );
           case PlanKind.reminder:
             // A child's voice reciting {إن الصلاة كانت على المؤمنين كتابا موقوتا}, rotating daily.
-            final voice = AyahVoice.forDay(Dates.dayIndex(item.at));
+            final voice = AyahVoice.pick(item.id);
             await n.schedule(
               id: item.id,
               at: item.at,
@@ -295,7 +296,14 @@ class AlarmService {
     if (count >= AppConstants.maxSnoozes) return false;
     await stop(settings.id);
     final at = DateTime.now().add(const Duration(minutes: AppConstants.snoozeMinutes));
-    final next = settings.copyWith(id: settings.id + 1, dateTime: at);
+    // 2nd ring: the regular alarm tone — loud enough to wake, calm enough not to startle.
+    final next = settings.copyWith(
+      id: settings.id + 1,
+      dateTime: at,
+      assetAudioPath: AlarmSound.snoozeTone.asset,
+      volume: 0.95,
+      fadeDuration: 6,
+    );
     await Alarm.set(alarmSettings: next);
     if (Platform.isIOS) {
       await NotificationService.instance.schedule(
@@ -305,7 +313,7 @@ class AlarmService {
         body: settings.notificationSettings.body,
         channel: NotificationService.channelReminders,
         channelName: settings.notificationSettings.title,
-        iosSound: settings.assetAudioPath.split('/').last,
+        iosSound: AlarmSound.snoozeTone.iosFile,
         timeSensitive: true,
       );
     }

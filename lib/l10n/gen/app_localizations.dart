@@ -785,7 +785,7 @@ abstract class AppLocalizations {
   /// No description provided for @soundName.
   ///
   /// In ar, this message translates to:
-  /// **'{id, select, adhan1{الأذان — الصوت الأول} adhan2{الأذان — الصوت الثاني} adhan3{الأذان — الصوت الثالث} dawn{فجر هادئ} breeze{نسيم} chime{أجراس} other{نغمة}}'**
+  /// **'{id, select, adhan_random{الأذان — صوت مختلف كل مرة} adhan1{الأذان — الصوت الأول} adhan2{الأذان — الصوت الثاني} adhan3{الأذان — الصوت الثالث} dawn{فجر هادئ} breeze{نسيم} chime{أجراس} other{نغمة}}'**
   String soundName(String id);
 
   /// No description provided for @vibrate.
@@ -2179,6 +2179,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إيقاف'**
   String get stop;
+
+  /// No description provided for @splashTagline.
+  ///
+  /// In ar, this message translates to:
+  /// **'استيقظ للفجر… وامشِ إلى النور'**
+  String get splashTagline;
 
   /// No description provided for @empty.
   ///

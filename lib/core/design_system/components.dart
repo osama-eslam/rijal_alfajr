@@ -72,6 +72,23 @@ class StarLatticePainter extends CustomPainter {
   bool shouldRepaint(StarLatticePainter o) => o.color != color;
 }
 
+/// Wraps every page in [AppBackground] so all screens share the same
+/// gradient + star-lattice identity (routes stay opaque, no ghosting).
+class BackdropPageTransitionsBuilder extends PageTransitionsBuilder {
+  const BackdropPageTransitionsBuilder();
+  static const _inner = FadeForwardsPageTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) =>
+      _inner.buildTransitions(route, context, animation, secondaryAnimation, AppBackground(child: child));
+}
+
 /// Glass card: translucent fill, gold-tinted hairline border, large radius.
 class GlassCard extends StatelessWidget {
   const GlassCard({

@@ -10,7 +10,7 @@ class AlarmConfig {
   const AlarmConfig({
     required this.enabled,
     required this.minutesBefore,
-    this.sound = 'adhan1',
+    this.sound = 'adhan_random',
     this.vibrate = true,
     this.snooze = true,
   });
@@ -91,9 +91,9 @@ class AppSettings {
         firstUse = firstUse ?? DateTime.now();
 
   static final Map<Prayer, AlarmConfig> defaultAlarms = {
-    Prayer.fajr: const AlarmConfig(enabled: true, minutesBefore: 30, sound: 'adhan1'),
-    Prayer.asr: const AlarmConfig(enabled: false, minutesBefore: 10, sound: 'adhan2'),
-    Prayer.maghrib: const AlarmConfig(enabled: false, minutesBefore: 5, sound: 'adhan3'),
+    Prayer.fajr: const AlarmConfig(enabled: true, minutesBefore: 30),
+    Prayer.asr: const AlarmConfig(enabled: false, minutesBefore: 10),
+    Prayer.maghrib: const AlarmConfig(enabled: false, minutesBefore: 5),
   };
 
   final String localeCode;
