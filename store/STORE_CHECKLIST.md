@@ -5,10 +5,17 @@
 
 ## 0. Before any release
 1. Have a qualified person review all religious content (`lib/data/adhkar_repository.dart`, daily messages, alarm dua).
-2. Replace AdMob test ids (all marked `REPLACE_ME`): `lib/core/ad_config.dart`, `android/app/src/main/AndroidManifest.xml` (APPLICATION_ID), `ios/Runner/Info.plist` (GADApplicationIdentifier — or `tool/configure_ios.py` and re-run it).
+2. Android AdMob ids are real (in `lib/core/ad_config.dart` + Android App ID in the manifest). They are used ONLY in builds made with `--dart-define=REAL_ADS=true` (the release AAB). The test APK always shows Google test ads — never tap real ads on your own phone.
+   Release command (from `W:\`): `flutter build appbundle --release --dart-define=REAL_ADS=true`
 3. Replace `PLACEHOLDER_EMAIL` in `store/privacy_policy.html` and `lib/core/constants.dart`; host the privacy page (GitHub Pages / Google Sites) and keep the URL.
 4. Test on a real phone: "Alarms → Test alarm in 10 seconds" with the screen locked, then a real Fajr alarm.
 5. Capture screenshots from the test APK (Home, Check-in, Alarms, Quran reader, Adhkar, Stats) — phone 1080×1920 or larger, 2–8 per language.
+
+## 0.1 AdMob (manual)
+a. Upload `store/app-ads.txt` to the ROOT of the developer website you put in the store listing (e.g. `https://your-site.com/app-ads.txt`).
+b. AdMob → Blocking controls → Sensitive categories: block Dating, Gambling, Alcohol, Politics, Beauty/Weight-loss, and "Religion & Spirituality" / other-faith categories where available. Also General categories: block anything not family-safe. (The app already requests max content rating **G**.)
+c. After the app is published, AdMob → Apps → link the app to its Google Play listing.
+d. Later: create the iOS app + iOS ad units (banner, rewarded, interstitial) in AdMob and send me the ids — I'll put them in `ad_config.dart` (marked `REPLACE_ME_IOS`) and the iOS App ID in `Info.plist`.
 
 ## 1. Google Play (Android)
 1. Approve the test APK → ask me to create the release keystore + `key.properties` and build `app-release.aab`. **Back up the keystore and passwords in two safe places.**

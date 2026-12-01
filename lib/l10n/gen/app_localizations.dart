@@ -803,7 +803,7 @@ abstract class AppLocalizations {
   /// No description provided for @snoozeDesc.
   ///
   /// In ar, this message translates to:
-  /// **'٥ دقائق، مرتين بحد أقصى'**
+  /// **'5 دقائق، مرتين بحد أقصى'**
   String get snoozeDesc;
 
   /// No description provided for @remindersTitle.
@@ -845,13 +845,13 @@ abstract class AppLocalizations {
   /// No description provided for @testAlarm.
   ///
   /// In ar, this message translates to:
-  /// **'تجربة المنبه بعد ١٠ ثوانٍ'**
+  /// **'تجربة المنبه بعد 10 ثوانٍ'**
   String get testAlarm;
 
   /// No description provided for @testAlarmScheduled.
   ///
   /// In ar, this message translates to:
-  /// **'سيرن المنبه بعد ١٠ ثوانٍ. يمكنك قفل الشاشة للتجربة.'**
+  /// **'سيرن المنبه بعد 10 ثوانٍ. يمكنك قفل الشاشة للتجربة.'**
   String get testAlarmScheduled;
 
   /// No description provided for @alarmNotRinging.
@@ -875,7 +875,7 @@ abstract class AppLocalizations {
   /// No description provided for @stopHold.
   ///
   /// In ar, this message translates to:
-  /// **'اضغط مطولًا ٣ ثوانٍ'**
+  /// **'اضغط مطولًا 3 ثوانٍ'**
   String get stopHold;
 
   /// No description provided for @stopMath.
@@ -959,7 +959,7 @@ abstract class AppLocalizations {
   /// No description provided for @diagIosNote.
   ///
   /// In ar, this message translates to:
-  /// **'على آيفون لا يمكن لأي تطبيق (بدون صلاحيات خاصة من Apple) أن يرن كمنبه حقيقي إذا كان الهاتف على الوضع الصامت أو أُغلق التطبيق. لذلك نرسل ٥ إشعارات متتالية بفاصل دقيقة بصوت واضح. اجعل الإشعارات «حساسة للوقت» مفعّلة، وأبقِ الرنين مفتوحًا، ولا تغلق التطبيق من مبدّل التطبيقات ليلًا.'**
+  /// **'على آيفون لا يمكن لأي تطبيق (بدون صلاحيات خاصة من Apple) أن يرن كمنبه حقيقي إذا كان الهاتف على الوضع الصامت أو أُغلق التطبيق. لذلك نرسل 5 إشعارات متتالية بفاصل دقيقة بصوت واضح. اجعل الإشعارات «حساسة للوقت» مفعّلة، وأبقِ الرنين مفتوحًا، ولا تغلق التطبيق من مبدّل التطبيقات ليلًا.'**
   String get diagIosNote;
 
   /// No description provided for @openSettings.
@@ -1007,7 +1007,7 @@ abstract class AppLocalizations {
   /// No description provided for @snoozeBtn.
   ///
   /// In ar, this message translates to:
-  /// **'غفوة ٥ دقائق ({left})'**
+  /// **'غفوة 5 دقائق ({left})'**
   String snoozeBtn(Object left);
 
   /// No description provided for @testAlarmTitle.
@@ -1601,7 +1601,7 @@ abstract class AppLocalizations {
   /// No description provided for @last8Weeks.
   ///
   /// In ar, this message translates to:
-  /// **'الفجر في المسجد — آخر ٨ أسابيع'**
+  /// **'الفجر في المسجد — آخر 8 أسابيع'**
   String get last8Weeks;
 
   /// No description provided for @editDay.
@@ -1619,13 +1619,13 @@ abstract class AppLocalizations {
   /// No description provided for @noEditsLeft.
   ///
   /// In ar, this message translates to:
-  /// **'استنفدت تعديلات هذا الأسبوع (٢ أسبوعيًا).'**
+  /// **'استنفدت تعديلات هذا الأسبوع (2 أسبوعيًا).'**
   String get noEditsLeft;
 
   /// No description provided for @editOnlyRecent.
   ///
   /// In ar, this message translates to:
-  /// **'يمكن تعديل آخر ٧ أيام فقط.'**
+  /// **'يمكن تعديل آخر 7 أيام فقط.'**
   String get editOnlyRecent;
 
   /// No description provided for @rankLabel.
@@ -1637,7 +1637,7 @@ abstract class AppLocalizations {
   /// No description provided for @noRankYet.
   ///
   /// In ar, this message translates to:
-  /// **'ابدأ أول ٣ أيام لتنال أول رتبة'**
+  /// **'ابدأ أول 3 أيام لتنال أول رتبة'**
   String get noRankYet;
 
   /// No description provided for @nextRankIn.
@@ -1727,7 +1727,7 @@ abstract class AppLocalizations {
   /// No description provided for @achWeekD.
   ///
   /// In ar, this message translates to:
-  /// **'٧ أيام متتالية في المسجد'**
+  /// **'7 أيام متتالية في المسجد'**
   String get achWeekD;
 
   /// No description provided for @achFortyT.
@@ -1739,7 +1739,7 @@ abstract class AppLocalizations {
   /// No description provided for @achFortyD.
   ///
   /// In ar, this message translates to:
-  /// **'٤٠ يومًا متتالية في المسجد'**
+  /// **'40 يومًا متتالية في المسجد'**
   String get achFortyD;
 
   /// No description provided for @achEarlyT.
@@ -1751,7 +1751,7 @@ abstract class AppLocalizations {
   /// No description provided for @achEarlyD.
   ///
   /// In ar, this message translates to:
-  /// **'٥ أيام سجّلت فيها مبكرًا بعد الأذان'**
+  /// **'5 أيام سجّلت فيها مبكرًا بعد الأذان'**
   String get achEarlyD;
 
   /// No description provided for @achComebackT.
@@ -1763,7 +1763,7 @@ abstract class AppLocalizations {
   /// No description provided for @achComebackD.
   ///
   /// In ar, this message translates to:
-  /// **'عدت بعد انقطاع وثبتّ ٣ أيام'**
+  /// **'عدت بعد انقطاع وثبتّ 3 أيام'**
   String get achComebackD;
 
   /// No description provided for @achUnlocked.
@@ -1907,7 +1907,7 @@ abstract class AppLocalizations {
   /// No description provided for @adjustments.
   ///
   /// In ar, this message translates to:
-  /// **'تعديل يدوي للمواقيت (± ١٠ دقائق)'**
+  /// **'تعديل يدوي للمواقيت (± 10 دقائق)'**
   String get adjustments;
 
   /// No description provided for @location.
@@ -1931,7 +1931,7 @@ abstract class AppLocalizations {
   /// No description provided for @proximityDesc.
   ///
   /// In ar, this message translates to:
-  /// **'يجب أن تكون على بعد ٢٠٠ متر من مسجدك. يُحسب على جهازك ولا يُحفظ موقعك.'**
+  /// **'يجب أن تكون على بعد 200 متر من مسجدك. يُحسب على جهازك ولا يُحفظ موقعك.'**
   String get proximityDesc;
 
   /// No description provided for @clearMosque.
@@ -2077,6 +2077,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا شيء هنا بعد'**
   String get empty;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ادعم التطبيق'**
+  String get supportTitle;
+
+  /// No description provided for @supportBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'شاهد إعلانًا قصيرًا لإخفاء الإعلانات 24 ساعة'**
+  String get supportBody;
+
+  /// No description provided for @supportButton.
+  ///
+  /// In ar, this message translates to:
+  /// **'شاهد'**
+  String get supportButton;
+
+  /// No description provided for @supportThanks.
+  ///
+  /// In ar, this message translates to:
+  /// **'جزاك الله خيرًا! بلا إعلانات لمدة 24 ساعة'**
+  String get supportThanks;
+
+  /// No description provided for @supportUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد إعلان متاح الآن، جرّب لاحقًا'**
+  String get supportUnavailable;
+
+  /// No description provided for @adFreeActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا إعلانات حتى {time} — شكرًا لدعمك'**
+  String adFreeActive(Object time);
+
+  /// No description provided for @privacyAdChoices.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخصوصية واختيارات الإعلانات'**
+  String get privacyAdChoices;
+
+  /// No description provided for @privacyAdChoicesDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل موافقتك على الإعلانات'**
+  String get privacyAdChoicesDesc;
+
+  /// No description provided for @adhanBy.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذان {name}'**
+  String adhanBy(Object name);
 }
 
 class _AppLocalizationsDelegate

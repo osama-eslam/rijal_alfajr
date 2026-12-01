@@ -64,7 +64,7 @@ class SavedPlace {
 class AppSettings {
   AppSettings({
     this.localeCode = 'ar',
-    this.theme = AppThemeChoice.system,
+    this.theme = AppThemeChoice.dark,
     this.method = CalcMethodChoice.egyptian,
     this.hanafiAsr = false,
     Map<Prayer, int>? adjustments,
@@ -212,7 +212,7 @@ class AppSettings {
     });
     return AppSettings(
       localeCode: j['locale'] as String? ?? 'ar',
-      theme: byName(AppThemeChoice.values, j['theme'], AppThemeChoice.system),
+      theme: byName(AppThemeChoice.values, j['theme'], AppThemeChoice.dark),
       method: byName(CalcMethodChoice.values, j['method'], CalcMethodChoice.egyptian),
       hanafiAsr: j['hanafi'] as bool? ?? false,
       adjustments: adj,

@@ -43,6 +43,7 @@ class _StatsScreenState extends State<StatsScreen> {
     final next = nextRank(stats.longest);
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: Text(l.statsTitle),
         actions: [
@@ -120,7 +121,7 @@ class _StatsScreenState extends State<StatsScreen> {
                     ),
                     Expanded(
                       child: Text(
-                        '${Fmt.shortDate(_month, context.lang).replaceAll(RegExp(r'[0-9٠-٩]'), '').trim()} ${_month.year}',
+                        Fmt.monthYear(_month, context.lang),
                         textAlign: TextAlign.center,
                         style: t.titleSmall,
                       ),
@@ -131,6 +132,20 @@ class _StatsScreenState extends State<StatsScreen> {
                     ),
                   ],
                 ),
+                Row(
+                  children: [
+                    for (var i = 0; i < 7; i++)
+                      Expanded(
+                        child: Center(
+                          child: Text(
+                            Fmt.weekday(DateTime(2026, 11, 29 + i), context.lang),
+                            style: t.labelSmall?.copyWith(color: c.muted),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: Space.xs),
                 _Heatmap(month: _month, onDay: (d) => _edit(context, d)),
                 const SizedBox(height: Space.sm),
                 Wrap(

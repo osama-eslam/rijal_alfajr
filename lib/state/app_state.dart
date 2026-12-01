@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:ui' show Locale;
 
 import 'package:flutter/foundation.dart';
-import 'package:intl/intl.dart';
 
 import '../core/l10n.dart';
 import '../core/utils/dates.dart';
@@ -11,7 +10,6 @@ import '../data/models/quran_models.dart';
 import '../data/models/settings.dart';
 import '../data/prefs_store.dart';
 import '../data/quran_repository.dart';
-import '../services/ads_service.dart';
 import '../services/alarm_service.dart';
 import '../services/notification_service.dart';
 import '../services/prayer_service.dart';
@@ -53,7 +51,7 @@ class SettingsController extends ChangeNotifier {
       AlarmService.instance.reschedule(
         settings: settings,
         timesFor: timesFor,
-        formatTime: (t) => DateFormat.jm(settings.localeCode).format(t),
+        formatTime: (t) => Fmt.time(t, settings.localeCode),
         texts: AlarmTexts(
           prayerName: l.prayer,
           alarmTitle: l.alarmNotifTitle,
@@ -114,17 +112,10 @@ class ProgressController extends ChangeNotifier {
     logs[k] = log;
   }
 
-  /// Returns true if an interstitial should be shown after this check-in.
-  Future<bool> checkinFajr(DayTimes t, FajrPlace place, DateTime firstUse) async {
+  Future<void> checkinFajr(DayTimes t, FajrPlace place) async {
     final now = DateTime.now();
     _set(now, Prayer.fajr, StreakService.fajrCheckin(now, t, place));
-    final since = ((_meta['adCount'] as num?)?.toInt() ?? 0) + 1;
-    final last = DateTime.tryParse(_meta['adLast'] as String? ?? '');
-    final show = InterstitialPolicy.shouldShow(now: now, firstUse: firstUse, checkinsSinceLast: since, lastShown: last);
-    _meta['adCount'] = show ? 0 : since;
-    if (show) _meta['adLast'] = now.toIso8601String();
     await _save();
-    return show;
   }
 
   Future<void> setPrayer(DateTime d, Prayer p, PrayerEntry e) async {

@@ -43,6 +43,7 @@ class _QuranIndexScreenState extends State<QuranIndexScreen> {
     return DefaultTabController(
       length: 4,
       child: Scaffold(
+        backgroundColor: Colors.transparent,
         appBar: AppBar(
           title: Text(l.quranTitle),
           actions: [

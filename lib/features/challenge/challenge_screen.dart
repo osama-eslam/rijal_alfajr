@@ -9,6 +9,8 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/dates.dart';
 import '../../services/streak_service.dart';
 import '../../state/app_state.dart';
+import '../common/ad_banner.dart';
+import '../common/support_card.dart';
 
 /// "Rijal Al-Fajr" campaign challenge with a progress ring.
 class ChallengeScreen extends StatelessWidget {
@@ -26,7 +28,11 @@ class ChallengeScreen extends StatelessWidget {
     final left = st.challengeDays - elapsed;
     final t = Theme.of(context).textTheme;
     final c = AppColors.of(context);
-    return Scaffold(
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) naturalPauseAd(context);
+      },
+      child: Scaffold(
       appBar: AppBar(title: Text(l.challengeTitle)),
       body: ListView(
         padding: const EdgeInsets.all(Space.md),
@@ -82,8 +88,10 @@ class ChallengeScreen extends StatelessWidget {
               ],
             ),
           ),
+          const Center(child: AdBanner()),
         ],
       ),
+    ),
     );
   }
 }

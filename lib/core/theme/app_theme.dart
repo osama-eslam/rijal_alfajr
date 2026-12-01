@@ -16,6 +16,10 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.quranInk,
     required this.quranPaper,
     required this.isDarkSurface,
+    required this.bgTop,
+    required this.bgBottom,
+    required this.pattern,
+    required this.ink,
   });
 
   final Color card;
@@ -26,6 +30,10 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color quranInk;
   final Color quranPaper;
   final bool isDarkSurface;
+  final Color bgTop;
+  final Color bgBottom;
+  final Color pattern;
+  final Color ink;
 
   static AppColors of(BuildContext context) => Theme.of(context).extension<AppColors>()!;
 
@@ -47,123 +55,181 @@ class AppTheme {
       case AppThemeChoice.dark:
         return _theme(
           brightness: Brightness.dark,
-          bg: Palette.navyDeep,
-          surface: Palette.navy,
-          ink: const Color(0xFFF3F1EA),
+          surface: const Color(0xFF0E1B3D),
           colors: AppColors(
-            card: Colors.white.withValues(alpha: 0.07),
-            cardBorder: Colors.white.withValues(alpha: 0.12),
-            muted: const Color(0xFFAAB4CC),
+            card: Colors.white.withValues(alpha: 0.065),
+            cardBorder: Colors.white.withValues(alpha: 0.11),
+            muted: const Color(0xFF9AA6C4),
             accent: Palette.gold,
             success: Palette.mint,
-            quranInk: const Color(0xFFF1EBDD),
-            quranPaper: const Color(0xFF0E1A33),
+            quranInk: const Color(0xFFF3ECDC),
+            quranPaper: const Color(0xFF0A1530),
             isDarkSurface: true,
+            bgTop: const Color(0xFF0D1C42),
+            bgBottom: Palette.navyDeep,
+            pattern: Palette.gold.withValues(alpha: 0.05),
+            ink: const Color(0xFFF5F1E6),
           ),
         );
       case AppThemeChoice.sepia:
         return _theme(
           brightness: Brightness.light,
-          bg: Palette.sepiaBg,
           surface: const Color(0xFFFBF5E6),
-          ink: Palette.sepiaInk,
           colors: AppColors(
-            card: const Color(0xFFFFFAEE).withValues(alpha: 0.92),
+            card: const Color(0xFFFFFAEE),
             cardBorder: const Color(0xFFE4D3AE),
             muted: const Color(0xFF8C7660),
-            accent: const Color(0xFFB7791F),
+            accent: const Color(0xFFB0701A),
             success: const Color(0xFF3F8F6B),
             quranInk: const Color(0xFF3E2C1C),
             quranPaper: const Color(0xFFF7EDD5),
             isDarkSurface: false,
+            bgTop: const Color(0xFFF8F0DC),
+            bgBottom: Palette.sepiaBg,
+            pattern: const Color(0xFFB0701A).withValues(alpha: 0.06),
+            ink: Palette.sepiaInk,
           ),
         );
       case AppThemeChoice.light:
       case AppThemeChoice.system:
         return _theme(
           brightness: Brightness.light,
-          bg: Palette.paper,
           surface: Colors.white,
-          ink: Palette.ink,
           colors: AppColors(
-            card: Colors.white.withValues(alpha: 0.9),
-            cardBorder: const Color(0xFFE6E2D8),
-            muted: const Color(0xFF6B7590),
-            accent: const Color(0xFFD99A1E),
-            success: const Color(0xFF2E9E78),
+            card: Colors.white,
+            cardBorder: const Color(0xFFEADFC8),
+            muted: const Color(0xFF66718C),
+            accent: Palette.goldDeep,
+            success: const Color(0xFF248F6B),
             quranInk: const Color(0xFF1B1B1B),
-            quranPaper: const Color(0xFFFFFDF7),
+            quranPaper: const Color(0xFFFFFCF4),
             isDarkSurface: false,
+            bgTop: const Color(0xFFFDFBF6),
+            bgBottom: const Color(0xFFF3ECDD),
+            pattern: Palette.goldDeep.withValues(alpha: 0.06),
+            ink: Palette.ink,
           ),
         );
     }
   }
 
-  static ThemeData _theme({
-    required Brightness brightness,
-    required Color bg,
-    required Color surface,
-    required Color ink,
-    required AppColors colors,
-  }) {
+  static ThemeData _theme({required Brightness brightness, required Color surface, required AppColors colors}) {
+    final ink = colors.ink;
     final scheme = ColorScheme.fromSeed(
       seedColor: Palette.indigo,
       brightness: brightness,
-      primary: brightness == Brightness.dark ? Palette.gold : Palette.indigo,
+      primary: colors.accent,
+      onPrimary: brightness == Brightness.dark ? Palette.navy : Colors.white,
       secondary: Palette.gold,
       surface: surface,
+      onSurface: ink,
     );
     final text = TypeScale.textTheme(ink);
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
-      scaffoldBackgroundColor: bg,
+      scaffoldBackgroundColor: colors.bgBottom,
       fontFamily: TypeScale.ui,
       textTheme: text,
       extensions: [colors],
+      iconTheme: IconThemeData(color: ink),
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
+        scrolledUnderElevation: 0,
         centerTitle: true,
         foregroundColor: ink,
-        titleTextStyle: text.titleLarge,
+        titleTextStyle: text.titleLarge?.copyWith(fontWeight: FontWeight.w800),
       ),
-      cardTheme: CardThemeData(
-        color: colors.card,
-        elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: Radii.card),
-      ),
+      cardTheme: CardThemeData(color: colors.card, elevation: 0, shape: RoundedRectangleBorder(borderRadius: Radii.card)),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: surface,
         showDragHandle: true,
+        dragHandleColor: colors.accent.withValues(alpha: 0.6),
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(Radii.xl))),
       ),
-      dialogTheme: DialogThemeData(
-        backgroundColor: surface,
-        shape: RoundedRectangleBorder(borderRadius: Radii.card),
+      dialogTheme: DialogThemeData(backgroundColor: surface, shape: RoundedRectangleBorder(borderRadius: Radii.card)),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: brightness == Brightness.dark ? const Color(0xFF1C2B55) : Palette.navy,
+        contentTextStyle: text.bodyMedium?.copyWith(color: Colors.white),
+        shape: RoundedRectangleBorder(borderRadius: Radii.chip),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size(64, 52),
+          backgroundColor: colors.accent,
+          foregroundColor: brightness == Brightness.dark ? Palette.navy : Colors.white,
           shape: RoundedRectangleBorder(borderRadius: Radii.chip),
           textStyle: text.labelLarge,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          minimumSize: const Size(64, 48),
+          minimumSize: const Size(64, 50),
+          foregroundColor: ink,
+          side: BorderSide(color: colors.accent.withValues(alpha: 0.6)),
           shape: RoundedRectangleBorder(borderRadius: Radii.chip),
           textStyle: text.labelLarge,
         ),
       ),
-      switchTheme: SwitchThemeData(
-        thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? Colors.white : null),
-        trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? colors.accent : null),
+      textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: colors.accent, textStyle: text.labelLarge)),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: colors.card,
+        border: OutlineInputBorder(borderRadius: Radii.chip, borderSide: BorderSide(color: colors.cardBorder)),
+        enabledBorder: OutlineInputBorder(borderRadius: Radii.chip, borderSide: BorderSide(color: colors.cardBorder)),
+        focusedBorder: OutlineInputBorder(borderRadius: Radii.chip, borderSide: BorderSide(color: colors.accent, width: 1.6)),
+        hintStyle: text.bodyMedium?.copyWith(color: colors.muted),
       ),
-      sliderTheme: SliderThemeData(activeTrackColor: colors.accent, thumbColor: colors.accent),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? Colors.white : colors.muted),
+        trackColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected) ? colors.accent : colors.cardBorder.withValues(alpha: 0.6)),
+        trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
+      ),
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? colors.accent : null),
+        checkColor: WidgetStateProperty.all(brightness == Brightness.dark ? Palette.navy : Colors.white),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
+      ),
+      sliderTheme: SliderThemeData(
+        activeTrackColor: colors.accent,
+        inactiveTrackColor: colors.cardBorder,
+        thumbColor: colors.accent,
+        overlayColor: colors.accent.withValues(alpha: 0.15),
+        trackHeight: 6,
+        valueIndicatorColor: colors.accent,
+        valueIndicatorTextStyle: text.labelMedium?.copyWith(color: Palette.navy),
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: colors.accent, linearTrackColor: colors.cardBorder),
+      tabBarTheme: TabBarThemeData(
+        labelColor: colors.accent,
+        unselectedLabelColor: colors.muted,
+        indicatorColor: colors.accent,
+        dividerColor: Colors.transparent,
+        labelStyle: text.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+        unselectedLabelStyle: text.titleSmall,
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith(
+              (s) => s.contains(WidgetState.selected) ? colors.accent.withValues(alpha: 0.2) : Colors.transparent),
+          foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? colors.accent : ink),
+          side: WidgetStateProperty.all(BorderSide(color: colors.cardBorder)),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        selectedColor: colors.accent.withValues(alpha: 0.22),
+        backgroundColor: colors.card,
+        side: BorderSide(color: colors.cardBorder),
+        labelStyle: text.labelMedium,
+        shape: RoundedRectangleBorder(borderRadius: Radii.chip),
+      ),
       listTileTheme: ListTileThemeData(
+        iconColor: colors.accent,
         shape: RoundedRectangleBorder(borderRadius: Radii.chip),
         titleTextStyle: text.titleSmall,
         subtitleTextStyle: text.bodySmall,

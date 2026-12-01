@@ -39,6 +39,7 @@ class _RijalAppState extends State<RijalApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    AdsService.instance.appOpenedAt = DateTime.now();
     if (SettingsController.platformEnabled) {
       _subs.add(Alarm.ringStream.stream.listen(_onRing));
       _subs.add(NotificationService.instance.taps.stream.listen(_onPayload));
@@ -62,6 +63,7 @@ class _RijalAppState extends State<RijalApp> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed && SettingsController.platformEnabled) {
       settings.scheduleAlarms(); // re-schedule on every app open
+      AdsService.instance.appOpenedAt = DateTime.now();
     }
   }
 

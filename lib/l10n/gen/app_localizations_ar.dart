@@ -408,7 +408,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get snooze => 'غفوة';
 
   @override
-  String get snoozeDesc => '٥ دقائق، مرتين بحد أقصى';
+  String get snoozeDesc => '5 دقائق، مرتين بحد أقصى';
 
   @override
   String get remindersTitle => 'تذكيرات بالإشعار';
@@ -429,11 +429,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noUpcoming => 'لا توجد منبهات مفعّلة. فعّل منبه الفجر بالأعلى.';
 
   @override
-  String get testAlarm => 'تجربة المنبه بعد ١٠ ثوانٍ';
+  String get testAlarm => 'تجربة المنبه بعد 10 ثوانٍ';
 
   @override
   String get testAlarmScheduled =>
-      'سيرن المنبه بعد ١٠ ثوانٍ. يمكنك قفل الشاشة للتجربة.';
+      'سيرن المنبه بعد 10 ثوانٍ. يمكنك قفل الشاشة للتجربة.';
 
   @override
   String get alarmNotRinging => 'المنبه لا يرن؟';
@@ -445,7 +445,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stopNone => 'بدون';
 
   @override
-  String get stopHold => 'اضغط مطولًا ٣ ثوانٍ';
+  String get stopHold => 'اضغط مطولًا 3 ثوانٍ';
 
   @override
   String get stopMath => 'حل مسألة جمع';
@@ -493,7 +493,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get diagIosNote =>
-      'على آيفون لا يمكن لأي تطبيق (بدون صلاحيات خاصة من Apple) أن يرن كمنبه حقيقي إذا كان الهاتف على الوضع الصامت أو أُغلق التطبيق. لذلك نرسل ٥ إشعارات متتالية بفاصل دقيقة بصوت واضح. اجعل الإشعارات «حساسة للوقت» مفعّلة، وأبقِ الرنين مفتوحًا، ولا تغلق التطبيق من مبدّل التطبيقات ليلًا.';
+      'على آيفون لا يمكن لأي تطبيق (بدون صلاحيات خاصة من Apple) أن يرن كمنبه حقيقي إذا كان الهاتف على الوضع الصامت أو أُغلق التطبيق. لذلك نرسل 5 إشعارات متتالية بفاصل دقيقة بصوت واضح. اجعل الإشعارات «حساسة للوقت» مفعّلة، وأبقِ الرنين مفتوحًا، ولا تغلق التطبيق من مبدّل التطبيقات ليلًا.';
 
   @override
   String get openSettings => 'فتح الإعدادات';
@@ -524,7 +524,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String snoozeBtn(Object left) {
-    return 'غفوة ٥ دقائق ($left)';
+    return 'غفوة 5 دقائق ($left)';
   }
 
   @override
@@ -870,7 +870,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get calendarTitle => 'تقويم الفجر';
 
   @override
-  String get last8Weeks => 'الفجر في المسجد — آخر ٨ أسابيع';
+  String get last8Weeks => 'الفجر في المسجد — آخر 8 أسابيع';
 
   @override
   String editDay(Object date) {
@@ -883,16 +883,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get noEditsLeft => 'استنفدت تعديلات هذا الأسبوع (٢ أسبوعيًا).';
+  String get noEditsLeft => 'استنفدت تعديلات هذا الأسبوع (2 أسبوعيًا).';
 
   @override
-  String get editOnlyRecent => 'يمكن تعديل آخر ٧ أيام فقط.';
+  String get editOnlyRecent => 'يمكن تعديل آخر 7 أيام فقط.';
 
   @override
   String get rankLabel => 'رتبتك';
 
   @override
-  String get noRankYet => 'ابدأ أول ٣ أيام لتنال أول رتبة';
+  String get noRankYet => 'ابدأ أول 3 أيام لتنال أول رتبة';
 
   @override
   String nextRankIn(Object n, Object rank) {
@@ -939,25 +939,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get achWeekT => 'أسبوع كامل';
 
   @override
-  String get achWeekD => '٧ أيام متتالية في المسجد';
+  String get achWeekD => '7 أيام متتالية في المسجد';
 
   @override
   String get achFortyT => 'أربعون يومًا';
 
   @override
-  String get achFortyD => '٤٠ يومًا متتالية في المسجد';
+  String get achFortyD => '40 يومًا متتالية في المسجد';
 
   @override
   String get achEarlyT => 'المبكّر';
 
   @override
-  String get achEarlyD => '٥ أيام سجّلت فيها مبكرًا بعد الأذان';
+  String get achEarlyD => '5 أيام سجّلت فيها مبكرًا بعد الأذان';
 
   @override
   String get achComebackT => 'العودة';
 
   @override
-  String get achComebackD => 'عدت بعد انقطاع وثبتّ ٣ أيام';
+  String get achComebackD => 'عدت بعد انقطاع وثبتّ 3 أيام';
 
   @override
   String get achUnlocked => 'مفتوح';
@@ -1041,7 +1041,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get asrHanafi => 'حنفي';
 
   @override
-  String get adjustments => 'تعديل يدوي للمواقيت (± ١٠ دقائق)';
+  String get adjustments => 'تعديل يدوي للمواقيت (± 10 دقائق)';
 
   @override
   String get location => 'الموقع';
@@ -1054,7 +1054,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get proximityDesc =>
-      'يجب أن تكون على بعد ٢٠٠ متر من مسجدك. يُحسب على جهازك ولا يُحفظ موقعك.';
+      'يجب أن تكون على بعد 200 متر من مسجدك. يُحسب على جهازك ولا يُحفظ موقعك.';
 
   @override
   String get clearMosque => 'حذف المسجد';
@@ -1136,4 +1136,35 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get empty => 'لا شيء هنا بعد';
+
+  @override
+  String get supportTitle => 'ادعم التطبيق';
+
+  @override
+  String get supportBody => 'شاهد إعلانًا قصيرًا لإخفاء الإعلانات 24 ساعة';
+
+  @override
+  String get supportButton => 'شاهد';
+
+  @override
+  String get supportThanks => 'جزاك الله خيرًا! بلا إعلانات لمدة 24 ساعة';
+
+  @override
+  String get supportUnavailable => 'لا يوجد إعلان متاح الآن، جرّب لاحقًا';
+
+  @override
+  String adFreeActive(Object time) {
+    return 'بلا إعلانات حتى $time — شكرًا لدعمك';
+  }
+
+  @override
+  String get privacyAdChoices => 'الخصوصية واختيارات الإعلانات';
+
+  @override
+  String get privacyAdChoicesDesc => 'تعديل موافقتك على الإعلانات';
+
+  @override
+  String adhanBy(Object name) {
+    return 'أذان $name';
+  }
 }

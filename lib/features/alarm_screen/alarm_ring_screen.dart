@@ -98,7 +98,7 @@ class _AlarmRingScreenState extends State<AlarmRingScreen> with SingleTickerProv
       child: Scaffold(
         body: Stack(
           children: [
-            Positioned.fill(child: LivingSky(times: settings.timesFor(now), height: double.infinity)),
+            Positioned.fill(child: LivingSky(times: settings.timesFor(now), height: double.infinity, fixed: SkyKey.predawn)),
             SafeArea(
               child: Padding(
                 padding: const EdgeInsets.all(Space.lg),

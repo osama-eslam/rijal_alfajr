@@ -356,6 +356,15 @@ S = {
     'qiblaAligned': ('أنت تتجه نحو القبلة', 'You are facing the Qibla'),
     'qiblaBearing': ('اتجاه القبلة {deg}° من الشمال', 'Qibla is {deg}° from north'),
     'empty': ('لا شيء هنا بعد', 'Nothing here yet'),
+    'supportTitle': ('ادعم التطبيق', 'Support the app'),
+    'supportBody': ('شاهد إعلانًا قصيرًا لإخفاء الإعلانات ٢٤ ساعة', 'Watch a short ad to remove ads for 24 hours'),
+    'supportButton': ('شاهد', 'Watch'),
+    'supportThanks': ('جزاك الله خيرًا! بلا إعلانات لمدة ٢٤ ساعة', 'Jazak Allahu khayran! Ad-free for 24 hours'),
+    'supportUnavailable': ('لا يوجد إعلان متاح الآن، جرّب لاحقًا', 'No ad available right now, try later'),
+    'adFreeActive': ('بلا إعلانات حتى {time} — شكرًا لدعمك', 'Ad-free until {time} — thanks for your support'),
+    'privacyAdChoices': ('الخصوصية واختيارات الإعلانات', 'Privacy & ad choices'),
+    'privacyAdChoicesDesc': ('تعديل موافقتك على الإعلانات', 'Change your ad consent'),
+    'adhanBy': ('أذان {name}', 'Adhan — {name}'),
 }
 
 PLACEHOLDER_STRING = {'month', 'id', 'm'}
@@ -378,7 +387,8 @@ def main():
     ar = {'@@locale': 'ar'}
     en = {'@@locale': 'en'}
     for k, (a, e) in S.items():
-        ar[k] = a
+        ar[k] = a.translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789'))
+        a = ar[k]
         en[k] = e
         names = placeholders(a)
         if names:

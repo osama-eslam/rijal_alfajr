@@ -107,21 +107,22 @@ def tone(pattern, seconds=20.0, step=0.5, decay=2.2, pad=None):
     if pad:
         for i in range(n):
             t = i / RATE
-            out[i] += 0.12 * math.sin(2 * math.pi * pad * t) * (0.5 + 0.5 * math.sin(2 * math.pi * 0.2 * t))
+            out[i] += 0.22 * (math.sin(2 * math.pi * pad * t) + 0.4 * math.sin(2 * math.pi * pad * 1.5 * t)) * (0.6 + 0.4 * math.sin(2 * math.pi * 0.12 * t))
     peak = max(abs(x) for x in out) or 1
     res = []
     for i, x in enumerate(out):
         t = i / RATE
-        ramp = 0.15 + 0.85 * min(1.0, t / (seconds * 0.8))  # soft rising volume
+        ramp = 0.08 + 0.92 * min(1.0, t / (seconds * 0.85)) ** 1.5  # very soft rise
         fade = min(1.0, (seconds - t) / 0.4)
         res.append(x / peak * ramp * fade * 0.95)
     return res
 
 
 def build_audio():
-    write_wav('dawn.wav', tone([523.25, 587.33, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33], step=0.45))
-    write_wav('breeze.wav', tone([392.0, 493.88, 587.33, 493.88], step=0.9, decay=1.2, pad=196.0))
-    write_wav('chime.wav', tone([880.0, 659.25, 783.99, 523.25], step=0.6, decay=3.0))
+    # Calm, slow pentatonic phrases over a warm pad; volume rises gently.
+    write_wav('dawn.wav', tone([261.63, 329.63, 392.0, 440.0, 392.0, 329.63, 293.66, 329.63], step=1.25, decay=0.9, pad=130.81))
+    write_wav('breeze.wav', tone([392.0, 440.0, 523.25, 440.0, 392.0, 329.63], step=1.7, decay=0.7, pad=196.0))
+    write_wav('chime.wav', tone([523.25, 659.25, 783.99, 659.25], step=1.1, decay=1.4, pad=261.63))
     print('audio ok')
 
 

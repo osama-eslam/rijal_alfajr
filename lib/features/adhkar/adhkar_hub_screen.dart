@@ -24,6 +24,7 @@ class AdhkarHubScreen extends StatelessWidget {
     final morningTime = now.hour < 12;
     void push(Widget w) => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => w));
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(title: Text(l.adhkarTitle)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(Space.md, 0, Space.md, Space.xl),

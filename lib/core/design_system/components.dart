@@ -6,7 +6,73 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
 import 'tokens.dart';
 
-/// Glass-style card: translucent fill, hairline border, large radius.
+/// App-wide backdrop: soft vertical gradient + a faint Islamic eight-point
+/// star lattice. Painted once and cached (RepaintBoundary).
+class AppBackground extends StatelessWidget {
+  const AppBackground({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppColors.of(context);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [c.bgTop, c.bgBottom]),
+      ),
+      child: Stack(
+        children: [
+          Positioned.fill(child: RepaintBoundary(child: CustomPaint(painter: StarLatticePainter(c.pattern)))),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+class StarLatticePainter extends CustomPainter {
+  StarLatticePainter(this.color, {this.cell = 72});
+  final Color color;
+  final double cell;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    final r = cell * 0.34;
+    for (var y = 0.0; y < size.height + cell; y += cell) {
+      for (var x = 0.0; x < size.width + cell; x += cell) {
+        final c = Offset(x, y);
+        for (final rot in [0.0, math.pi / 4]) {
+          final path = Path();
+          for (var i = 0; i < 4; i++) {
+            final a = rot + i * math.pi / 2 + math.pi / 4;
+            final o = c + Offset(math.cos(a) * r, math.sin(a) * r);
+            i == 0 ? path.moveTo(o.dx, o.dy) : path.lineTo(o.dx, o.dy);
+          }
+          path.close();
+          canvas.drawPath(path, p);
+        }
+        canvas.drawCircle(c, r * 0.42, p);
+        // connector diamonds between stars
+        final m = c + Offset(cell / 2, cell / 2);
+        final d = Path()
+          ..moveTo(m.dx, m.dy - 6)
+          ..lineTo(m.dx + 6, m.dy)
+          ..lineTo(m.dx, m.dy + 6)
+          ..lineTo(m.dx - 6, m.dy)
+          ..close();
+        canvas.drawPath(d, p);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(StarLatticePainter o) => o.color != color;
+}
+
+/// Glass card: translucent fill, gold-tinted hairline border, large radius.
 class GlassCard extends StatelessWidget {
   const GlassCard({
     super.key,
@@ -16,6 +82,8 @@ class GlassCard extends StatelessWidget {
     this.gradient,
     this.color,
     this.margin,
+    this.radius = Radii.lg,
+    this.glow,
   });
 
   final Widget child;
@@ -24,31 +92,54 @@ class GlassCard extends StatelessWidget {
   final VoidCallback? onTap;
   final Gradient? gradient;
   final Color? color;
+  final double radius;
+  final Color? glow;
 
   @override
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
+    final br = BorderRadius.circular(radius);
     return Padding(
       padding: margin ?? EdgeInsets.zero,
-      child: Material(
-        color: Colors.transparent,
-        child: Ink(
-          decoration: BoxDecoration(
-            color: gradient == null ? (color ?? c.card) : null,
-            gradient: gradient,
-            borderRadius: Radii.card,
-            border: Border.all(color: c.cardBorder),
-            boxShadow: c.isDarkSurface ? null : Elev.soft(Palette.navy.withValues(alpha: 0.35)),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: br,
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              c.accent.withValues(alpha: c.isDarkSurface ? 0.38 : 0.45),
+              c.cardBorder,
+              c.cardBorder,
+              c.accent.withValues(alpha: c.isDarkSurface ? 0.18 : 0.25),
+            ],
+            stops: const [0, 0.35, 0.7, 1],
           ),
-          child: InkWell(
-            borderRadius: Radii.card,
-            onTap: onTap == null
-                ? null
-                : () {
-                    HapticFeedback.selectionClick();
-                    onTap!();
-                  },
-            child: Padding(padding: padding, child: child),
+          boxShadow: glow != null ? Elev.glow(glow!, 0.28) : (c.isDarkSurface ? null : Elev.soft(Palette.navy.withValues(alpha: 0.3))),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(1),
+          child: Material(
+            color: Colors.transparent,
+            child: Ink(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(radius - 1),
+                color: gradient == null
+                    ? (color ?? (c.isDarkSurface ? const Color(0xFF101F45).withValues(alpha: 0.92) : c.card))
+                    : null,
+                gradient: gradient,
+              ),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(radius - 1),
+                onTap: onTap == null
+                    ? null
+                    : () {
+                        HapticFeedback.selectionClick();
+                        onTap!();
+                      },
+                child: Padding(padding: padding, child: child),
+              ),
+            ),
           ),
         ),
       ),
@@ -56,6 +147,7 @@ class GlassCard extends StatelessWidget {
   }
 }
 
+/// Section header with a gold diamond ornament and a fading rule.
 class SectionHeader extends StatelessWidget {
   const SectionHeader(this.title, {super.key, this.trailing, this.icon});
   final String title;
@@ -69,11 +161,53 @@ class SectionHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(Space.xxs, Space.lg, Space.xxs, Space.sm),
       child: Row(
         children: [
-          if (icon != null) ...[Icon(icon, size: 20, color: c.accent), const SizedBox(width: Space.xs)],
-          Expanded(child: Text(title, style: Theme.of(context).textTheme.titleLarge)),
-          ?trailing,
+          Transform.rotate(
+            angle: math.pi / 4,
+            child: Container(
+              width: 9,
+              height: 9,
+              decoration: BoxDecoration(gradient: Palette.goldGradient, borderRadius: BorderRadius.circular(2)),
+            ),
+          ),
+          const SizedBox(width: Space.sm),
+          Text(title, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(width: Space.sm),
+          Expanded(
+            child: Container(
+              height: 1,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(colors: [c.accent.withValues(alpha: 0.45), c.accent.withValues(alpha: 0)]),
+              ),
+            ),
+          ),
+          if (trailing != null) ...[const SizedBox(width: Space.xs), trailing!],
         ],
       ),
+    );
+  }
+}
+
+/// Circular icon badge with gradient fill.
+class IconBadge extends StatelessWidget {
+  const IconBadge(this.icon, {super.key, this.size = 44, this.gradient, this.iconColor});
+  final IconData icon;
+  final double size;
+  final Gradient? gradient;
+  final Color? iconColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppColors.of(context);
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: gradient ??
+            LinearGradient(colors: [c.accent.withValues(alpha: 0.28), c.accent.withValues(alpha: 0.08)]),
+        border: Border.all(color: c.accent.withValues(alpha: 0.35)),
+      ),
+      child: Icon(icon, size: size * 0.5, color: iconColor ?? c.accent),
     );
   }
 }
@@ -88,83 +222,37 @@ class AppChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
+    final fg = selected ? (c.isDarkSurface ? Palette.navy : Colors.white) : c.ink;
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 220),
-      curve: Curves.easeOut,
+      duration: const Duration(milliseconds: 240),
+      curve: Curves.easeOutCubic,
       decoration: BoxDecoration(
-        color: selected ? c.accent.withValues(alpha: 0.18) : c.card,
-        borderRadius: Radii.chip,
-        border: Border.all(color: selected ? c.accent : c.cardBorder, width: selected ? 1.6 : 1),
-      ),
-      child: InkWell(
-        borderRadius: Radii.chip,
-        onTap: onTap == null
-            ? null
-            : () {
-                HapticFeedback.selectionClick();
-                onTap!();
-              },
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Space.md, vertical: Space.xs + 2),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (icon != null) ...[Icon(icon, size: 18, color: selected ? c.accent : null), const SizedBox(width: 6)],
-              Flexible(
-                child: Text(label,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(color: selected ? c.accent : null)),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Big gold call-to-action button.
-class GoldButton extends StatelessWidget {
-  const GoldButton({super.key, required this.label, required this.onPressed, this.icon, this.expanded = true});
-  final String label;
-  final VoidCallback? onPressed;
-  final IconData? icon;
-  final bool expanded;
-
-  @override
-  Widget build(BuildContext context) {
-    final btn = DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: Radii.chip,
-        gradient: onPressed == null
-            ? null
-            : const LinearGradient(colors: [Palette.goldSoft, Palette.gold, Palette.sunrise]),
-        color: onPressed == null ? Colors.grey.withValues(alpha: 0.3) : null,
-        boxShadow: onPressed == null ? null : Elev.soft(Palette.gold),
+        gradient: selected ? Palette.goldGradient : null,
+        color: selected ? null : c.card,
+        borderRadius: Radii.pill,
+        border: Border.all(color: selected ? Colors.transparent : c.cardBorder),
+        boxShadow: selected ? Elev.glow(Palette.gold, 0.25) : null,
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: Radii.chip,
-          onTap: onPressed == null
+          borderRadius: Radii.pill,
+          onTap: onTap == null
               ? null
               : () {
-                  HapticFeedback.mediumImpact();
-                  onPressed!();
+                  HapticFeedback.selectionClick();
+                  onTap!();
                 },
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.md),
+            padding: const EdgeInsets.symmetric(horizontal: Space.md + 2, vertical: Space.xs + 2),
             child: Row(
-              mainAxisSize: expanded ? MainAxisSize.max : MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                if (icon != null) ...[Icon(icon, color: Palette.navy), const SizedBox(width: Space.xs)],
+                if (icon != null) ...[Icon(icon, size: 18, color: selected ? fg : c.accent), const SizedBox(width: 6)],
                 Flexible(
-                  child: Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Palette.navy, fontWeight: FontWeight.w800),
-                  ),
+                  child: Text(label,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.labelMedium?.copyWith(color: fg)),
                 ),
               ],
             ),
@@ -172,26 +260,119 @@ class GoldButton extends StatelessWidget {
         ),
       ),
     );
-    return Semantics(button: true, label: label, child: btn);
+  }
+}
+
+/// Big gold call-to-action button with a slow shimmer.
+class GoldButton extends StatefulWidget {
+  const GoldButton({super.key, required this.label, required this.onPressed, this.icon, this.expanded = true, this.big = false});
+  final String label;
+  final VoidCallback? onPressed;
+  final IconData? icon;
+  final bool expanded;
+  final bool big;
+
+  @override
+  State<GoldButton> createState() => _GoldButtonState();
+}
+
+class _GoldButtonState extends State<GoldButton> with SingleTickerProviderStateMixin {
+  late final AnimationController _shine = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600))
+    ..repeat();
+
+  @override
+  void dispose() {
+    _shine.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = widget.onPressed != null;
+    final t = Theme.of(context).textTheme;
+    return Semantics(
+      button: true,
+      label: widget.label,
+      child: AnimatedBuilder(
+        animation: _shine,
+        builder: (context, child) => DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: Radii.pill,
+            gradient: enabled ? Palette.goldGradient : null,
+            color: enabled ? null : Colors.grey.withValues(alpha: 0.3),
+            boxShadow: enabled ? Elev.glow(Palette.gold, 0.35) : null,
+          ),
+          child: ClipRRect(
+            borderRadius: Radii.pill,
+            child: Stack(
+              children: [
+                if (enabled)
+                  Positioned.fill(
+                    child: FractionallySizedBox(
+                      widthFactor: 0.35,
+                      alignment: Alignment(-1.6 + _shine.value * 3.2, 0),
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(colors: [
+                            Colors.white.withValues(alpha: 0),
+                            Colors.white.withValues(alpha: 0.35),
+                            Colors.white.withValues(alpha: 0),
+                          ]),
+                        ),
+                      ),
+                    ),
+                  ),
+                child!,
+              ],
+            ),
+          ),
+        ),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: !enabled
+                ? null
+                : () {
+                    HapticFeedback.mediumImpact();
+                    widget.onPressed!();
+                  },
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: Space.lg, vertical: widget.big ? Space.md + 4 : Space.md - 1),
+              child: Row(
+                mainAxisSize: widget.expanded ? MainAxisSize.max : MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (widget.icon != null) ...[
+                    Icon(widget.icon, color: Palette.navy, size: widget.big ? 28 : 22),
+                    const SizedBox(width: Space.xs),
+                  ],
+                  Flexible(
+                    child: Text(
+                      widget.label,
+                      textAlign: TextAlign.center,
+                      style: (widget.big ? t.titleLarge : t.titleMedium)?.copyWith(color: Palette.navy, fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
 /// Animated circular progress ring.
 class ProgressRing extends StatelessWidget {
-  const ProgressRing({
-    super.key,
-    required this.value,
-    this.size = 120,
-    this.stroke = 10,
-    this.child,
-    this.color,
-  });
+  const ProgressRing({super.key, required this.value, this.size = 120, this.stroke = 10, this.child, this.color, this.track});
 
   final double value;
   final double size;
   final double stroke;
   final Widget? child;
   final Color? color;
+  final Color? track;
 
   @override
   Widget build(BuildContext context) {
@@ -203,7 +384,7 @@ class ProgressRing extends StatelessWidget {
         duration: const Duration(milliseconds: 900),
         curve: Curves.easeOutCubic,
         builder: (context, v, _) => CustomPaint(
-          painter: _RingPainter(v, stroke, color ?? c.accent, c.cardBorder),
+          painter: _RingPainter(v, stroke, color ?? c.accent, track ?? c.cardBorder),
           child: Center(child: child),
         ),
       ),
@@ -228,26 +409,32 @@ class _RingPainter extends CustomPainter {
           ..strokeWidth = stroke
           ..color = track);
     if (v <= 0) return;
+    final sweep = math.pi * 2 * v;
     canvas.drawArc(
       r,
       -math.pi / 2,
-      math.pi * 2 * v,
+      sweep,
       false,
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round
         ..strokeWidth = stroke
         ..shader = SweepGradient(
-          startAngle: -math.pi / 2,
-          endAngle: math.pi * 1.5,
-          colors: [color.withValues(alpha: 0.6), color, Palette.sunrise],
+          startAngle: 0,
+          endAngle: math.pi * 2,
+          colors: [color.withValues(alpha: 0.55), color, Palette.sunrise, color.withValues(alpha: 0.55)],
           transform: const GradientRotation(-math.pi / 2),
         ).createShader(rect),
     );
+    // glowing head dot
+    final a = -math.pi / 2 + sweep;
+    final head = Offset(r.center.dx + math.cos(a) * r.width / 2, r.center.dy + math.sin(a) * r.height / 2);
+    canvas.drawCircle(head, stroke * 0.9, Paint()..color = color.withValues(alpha: 0.35));
+    canvas.drawCircle(head, stroke * 0.45, Paint()..color = Colors.white);
   }
 
   @override
-  bool shouldRepaint(_RingPainter o) => o.v != v || o.color != color;
+  bool shouldRepaint(_RingPainter o) => o.v != v || o.color != color || o.track != track;
 }
 
 /// Friendly empty state.
@@ -267,11 +454,14 @@ class EmptyState extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.all(Space.lg),
-            decoration: BoxDecoration(shape: BoxShape.circle, color: c.accent.withValues(alpha: 0.12)),
-            child: Icon(icon, size: 44, color: c.accent),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(colors: [c.accent.withValues(alpha: 0.25), c.accent.withValues(alpha: 0.02)]),
+            ),
+            child: Icon(icon, size: 48, color: c.accent),
           ),
           const SizedBox(height: Space.md),
-          Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: c.muted)),
+          Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: c.muted)),
           if (action != null) ...[const SizedBox(height: Space.md), action!],
         ],
       ),
@@ -335,17 +525,15 @@ class StatTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = AppColors.of(context);
     final t = Theme.of(context).textTheme;
     return GlassCard(
-      padding: const EdgeInsets.symmetric(horizontal: Space.md, vertical: Space.sm),
+      padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: Space.md),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (icon != null) Icon(icon, color: color ?? c.accent, size: 22),
-          const SizedBox(height: Space.xxs),
-          Text(value, style: t.headlineSmall),
-          Text(label, style: t.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
+          if (icon != null) IconBadge(icon!, size: 40),
+          const SizedBox(height: Space.xs),
+          Text(value, style: t.headlineMedium),
+          Text(label, style: t.bodySmall, maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis),
         ],
       ),
     );
@@ -362,13 +550,23 @@ class FadeSlideIn extends StatelessWidget {
   Widget build(BuildContext context) {
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: 450 + delay * 70),
+      duration: Duration(milliseconds: 500 + delay * 90),
       curve: Curves.easeOutCubic,
       builder: (context, v, child) => Opacity(
         opacity: v,
-        child: Transform.translate(offset: Offset(0, (1 - v) * 18), child: child),
+        child: Transform.translate(offset: Offset(0, (1 - v) * 22), child: child),
       ),
       child: child,
     );
   }
 }
+
+/// Prayer-specific icon.
+IconData prayerIcon(int index) => switch (index) {
+      0 => Icons.nights_stay_rounded,
+      1 => Icons.wb_twilight_rounded,
+      2 => Icons.wb_sunny_rounded,
+      3 => Icons.light_mode_outlined,
+      4 => Icons.brightness_6_rounded,
+      _ => Icons.bedtime_rounded,
+    };

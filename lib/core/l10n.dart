@@ -40,10 +40,15 @@ extension AppLocalizationsX on AppLocalizations {
       };
 }
 
+/// Date/time formatting. UI numbers use Latin digits everywhere for one
+/// consistent, clear look (Quran ayah markers keep Arabic-Indic digits).
 class Fmt {
   Fmt._();
-  static String time(DateTime t, String locale) => DateFormat.jm(locale).format(t);
-  static String date(DateTime t, String locale) => DateFormat.yMMMMEEEEd(locale).format(t);
-  static String shortDate(DateTime t, String locale) => DateFormat.MMMd(locale).format(t);
-  static String weekday(DateTime t, String locale) => DateFormat.E(locale).format(t);
+  static final _ar = RegExp('[٠-٩]');
+  static String latin(String s) => s.replaceAllMapped(_ar, (m) => '${m[0]!.codeUnitAt(0) - 0x0660}');
+  static String time(DateTime t, String locale) => latin(DateFormat.jm(locale).format(t));
+  static String date(DateTime t, String locale) => latin(DateFormat.yMMMMEEEEd(locale).format(t));
+  static String shortDate(DateTime t, String locale) => latin(DateFormat.MMMd(locale).format(t));
+  static String weekday(DateTime t, String locale) => latin(DateFormat.E(locale).format(t));
+  static String monthYear(DateTime t, String locale) => latin(DateFormat.yMMMM(locale).format(t));
 }

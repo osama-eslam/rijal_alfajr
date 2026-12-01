@@ -1,6 +1,6 @@
 # Data safety (Google Play) & App Privacy (Apple)
 
-The app itself has no backend and collects nothing. The only data leaving the device is collected by the **Google Mobile Ads SDK (AdMob)**. Answers below are consistent with Google's AdMob guidance — re-check https://developers.google.com/admob/android/privacy/play-data-disclosure before submitting.
+The app itself has no backend and collects nothing. The only data leaving the device is collected by the **Google Mobile Ads SDK (AdMob, publisher pub-7122533733437182)** for banner, rewarded (opt-in, 24 h ad-free) and rare interstitial ads, with max content rating G, UMP consent (EEA/UK) and iOS ATT. Answers below are consistent with Google's AdMob guidance — re-check https://developers.google.com/admob/android/privacy/play-data-disclosure before submitting.
 
 ## Google Play — Data safety form
 - Does your app collect or share any of the required user data types? **Yes** (via AdMob SDK).

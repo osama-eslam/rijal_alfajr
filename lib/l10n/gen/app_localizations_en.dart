@@ -1144,4 +1144,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get empty => 'Nothing here yet';
+
+  @override
+  String get supportTitle => 'Support the app';
+
+  @override
+  String get supportBody => 'Watch a short ad to remove ads for 24 hours';
+
+  @override
+  String get supportButton => 'Watch';
+
+  @override
+  String get supportThanks => 'Jazak Allahu khayran! Ad-free for 24 hours';
+
+  @override
+  String get supportUnavailable => 'No ad available right now, try later';
+
+  @override
+  String adFreeActive(Object time) {
+    return 'Ad-free until $time — thanks for your support';
+  }
+
+  @override
+  String get privacyAdChoices => 'Privacy & ad choices';
+
+  @override
+  String get privacyAdChoicesDesc => 'Change your ad consent';
+
+  @override
+  String adhanBy(Object name) {
+    return 'Adhan — $name';
+  }
 }

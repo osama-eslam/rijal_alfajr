@@ -47,10 +47,10 @@
             </intent-filter>
         </activity>
 
-        <!-- REPLACE_ME: AdMob App ID (this is Google's official TEST app id) -->
+        <!-- AdMob App ID (real). Ad UNIT ids switch test/real in lib/core/ad_config.dart (REAL_ADS flag). -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713"/>
+            android:value="ca-app-pub-7122533733437182~3183818992"/>
 
         <!-- alarm plugin: warn if the app is killed -->
         <service android:name="com.gdelataillade.alarm.services.NotificationOnKillService" />

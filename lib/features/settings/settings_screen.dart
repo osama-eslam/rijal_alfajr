@@ -12,6 +12,8 @@ import '../../state/app_state.dart';
 import '../alarms/diagnostics_screen.dart';
 import '../challenge/challenge_screen.dart';
 import '../onboarding/onboarding_screen.dart';
+import '../common/ad_banner.dart';
+import '../common/support_card.dart';
 import 'about_screen.dart';
 import 'city_picker.dart';
 
@@ -209,8 +211,10 @@ class SettingsScreen extends StatelessWidget {
               onChanged: (v) => s.update((x) => x.copyWith(keepScreenOn: v), reschedule: false),
             ),
           ]),
+          const SupportCard(),
           SectionHeader(l.about, icon: Icons.info_outline),
           group([
+            const AdChoicesTile(),
             ListTile(
               leading: const Icon(Icons.info_outline),
               title: Text(l.about),
@@ -246,6 +250,7 @@ class SettingsScreen extends StatelessWidget {
           ]),
           const SizedBox(height: Space.md),
           Text('${AppConstants.nameAr} · ${AppConstants.nameEn}', textAlign: TextAlign.center, style: t.bodySmall),
+          const Center(child: AdBanner()),
         ],
       ),
     );

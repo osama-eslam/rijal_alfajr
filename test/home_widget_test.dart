@@ -24,7 +24,8 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     expect(find.text('سجّل صلاة الفجر'), findsOneWidget);
-    expect(find.text('صلوات اليوم'), findsOneWidget);
+    expect(find.text('حملة رجال الفجر'), findsOneWidget);
+    expect(find.text('الصلاة القادمة'), findsOneWidget);
     expect(find.text('الفجر'), findsWidgets);
     expect(find.text('Cairo'), findsOneWidget);
     expect(find.text('الرئيسية'), findsOneWidget);

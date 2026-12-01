@@ -71,22 +71,49 @@ void main() {
     });
   });
 
-  group('Interstitial frequency rules', () {
+  group('Ad policy (rare, respectful)', () {
     final first = DateTime(2026, 1, 1);
-    test('never in the first 3 days', () {
-      expect(InterstitialPolicy.shouldShow(now: DateTime(2026, 1, 3, 23), firstUse: first, checkinsSinceLast: 9), isFalse);
-      expect(InterstitialPolicy.shouldShow(now: DateTime(2026, 1, 4, 1), firstUse: first, checkinsSinceLast: 3), isTrue);
+    final open = DateTime(2026, 2, 1, 9, 0);
+    final adhans = [DateTime(2026, 2, 1, 5, 0), DateTime(2026, 2, 1, 12, 0), DateTime(2026, 2, 1, 15, 0)];
+    bool can(DateTime now, {DateTime? last, DateTime? adFreeUntil, DateTime? celebration, DateTime? firstUse, DateTime? opened}) =>
+        AdPolicy.canShowInterstitial(
+          now: now,
+          firstUse: firstUse ?? first,
+          appOpenedAt: opened ?? open,
+          adhanTimes: adhans,
+          lastInterstitial: last,
+          adFreeUntil: adFreeUntil,
+          lastCelebration: celebration,
+        );
+
+    test('allowed at a quiet moment', () => expect(can(DateTime(2026, 2, 1, 10, 0)), isTrue));
+    test('7-day grace after install', () {
+      expect(can(DateTime(2026, 2, 1, 10), firstUse: DateTime(2026, 1, 26)), isFalse);
+      expect(can(DateTime(2026, 2, 1, 10), firstUse: DateTime(2026, 1, 25)), isTrue);
     });
-    test('at most once every 3 check-ins', () {
-      final now = DateTime(2026, 2, 1);
-      expect(InterstitialPolicy.shouldShow(now: now, firstUse: first, checkinsSinceLast: 1), isFalse);
-      expect(InterstitialPolicy.shouldShow(now: now, firstUse: first, checkinsSinceLast: 2), isFalse);
-      expect(InterstitialPolicy.shouldShow(now: now, firstUse: first, checkinsSinceLast: 3), isTrue);
+    test('max one per calendar day', () {
+      expect(can(DateTime(2026, 2, 1, 10), last: DateTime(2026, 2, 1, 7)), isFalse);
+      expect(can(DateTime(2026, 2, 1, 10), last: DateTime(2026, 1, 31, 23, 59)), isTrue);
     });
-    test('10+ minutes apart', () {
-      final now = DateTime(2026, 2, 1, 5, 30);
-      expect(InterstitialPolicy.shouldShow(now: now, firstUse: first, checkinsSinceLast: 3, lastShown: DateTime(2026, 2, 1, 5, 25)), isFalse);
-      expect(InterstitialPolicy.shouldShow(now: now, firstUse: first, checkinsSinceLast: 3, lastShown: DateTime(2026, 2, 1, 5, 20)), isTrue);
+    test('20-minute blackout after every adhan', () {
+      expect(can(DateTime(2026, 2, 1, 12, 5)), isFalse);
+      expect(can(DateTime(2026, 2, 1, 12, 19)), isFalse);
+      expect(can(DateTime(2026, 2, 1, 12, 21)), isTrue);
+      expect(can(DateTime(2026, 2, 1, 11, 59)), isTrue);
+    });
+    test('never in the first 60 s after app open', () {
+      expect(can(DateTime(2026, 2, 1, 10, 0, 30), opened: DateTime(2026, 2, 1, 10)), isFalse);
+      expect(can(DateTime(2026, 2, 1, 10, 1, 1), opened: DateTime(2026, 2, 1, 10)), isTrue);
+    });
+    test('never right after a celebration', () {
+      expect(can(DateTime(2026, 2, 1, 10, 1), celebration: DateTime(2026, 2, 1, 10)), isFalse);
+    });
+    test('rewarded ad-free window (24 h) blocks interstitials', () {
+      final until = DateTime(2026, 2, 2, 9);
+      expect(AdPolicy.adFree(DateTime(2026, 2, 1, 10), until), isTrue);
+      expect(AdPolicy.adFree(DateTime(2026, 2, 2, 9, 1), until), isFalse);
+      expect(can(DateTime(2026, 2, 1, 10), adFreeUntil: until), isFalse);
+      expect(can(DateTime(2026, 2, 2, 10), adFreeUntil: until), isTrue);
     });
   });
 

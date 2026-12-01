@@ -30,19 +30,21 @@ class AppConstants {
   static const String nearestMosqueUrl = 'https://www.google.com/maps/search/?api=1&query=mosque';
 }
 
-/// Alarm sounds. To add an adhan later: drop the file in assets/audio (and
-/// ios/Runner/Sounds) and add ONE line here.
+/// Alarm sounds. To add a recorded adhan: drop the file in assets/audio (and a
+/// <=30 s clip with the SAME name in ios/Runner/Sounds) and add ONE line here,
+/// e.g. `AlarmSound('adhan_osama', 'assets/audio/adhan_osama.wav', by: 'المؤذن ١')`.
 class AlarmSound {
-  const AlarmSound(this.id, this.asset);
+  const AlarmSound(this.id, this.asset, {this.by});
   final String id;
   final String asset;
+  final String? by; // reciter name for recorded adhans
   String get iosFile => asset.split('/').last;
 
   static const List<AlarmSound> all = [
     AlarmSound('dawn', 'assets/audio/dawn.wav'),
     AlarmSound('breeze', 'assets/audio/breeze.wav'),
     AlarmSound('chime', 'assets/audio/chime.wav'),
-    // AlarmSound('adhan', 'assets/audio/adhan.mp3'),
+    // AlarmSound('adhan_osama', 'assets/audio/adhan_osama.wav', by: 'المؤذن ١'),
   ];
 
   static AlarmSound byId(String id) =>

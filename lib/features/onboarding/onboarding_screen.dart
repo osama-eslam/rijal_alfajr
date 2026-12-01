@@ -52,10 +52,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Widget build(BuildContext context) {
     final l = context.l;
     final s = context.watch<SettingsController>();
-    return Scaffold(
+    return Theme(
+      data: AppTheme.build(AppThemeChoice.dark, Brightness.dark),
+      child: Scaffold(
       body: Stack(
         children: [
-          Positioned.fill(child: LivingSky(times: s.today, height: double.infinity)),
+          Positioned.fill(child: LivingSky(times: s.today, height: double.infinity, fixed: SkyKey.predawn)),
           SafeArea(
             child: Column(
               children: [
@@ -94,6 +96,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
         ],
       ),
+    ),
     );
   }
 }
@@ -111,12 +114,32 @@ class _StepFrame extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(Space.lg),
       children: [
-        const SizedBox(height: Space.xl),
-        if (icon != null) Icon(icon, size: 56, color: Palette.gold),
-        const SizedBox(height: Space.md),
-        Text(title, style: t.headlineMedium),
+        const SizedBox(height: Space.lg),
+        Center(
+          child: Container(
+            width: 118,
+            height: 118,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(colors: [Palette.gold.withValues(alpha: 0.45), Palette.gold.withValues(alpha: 0)]),
+            ),
+            alignment: Alignment.center,
+            child: Container(
+              width: 82,
+              height: 82,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: Palette.goldGradient,
+                boxShadow: Elev.glow(Palette.gold, 0.55),
+              ),
+              child: Icon(icon ?? Icons.nightlight_round, size: 42, color: Palette.navy),
+            ),
+          ),
+        ),
+        const SizedBox(height: Space.lg),
+        Text(title, textAlign: TextAlign.center, style: t.headlineMedium?.copyWith(shadows: const [Shadow(color: Color(0x88000000), blurRadius: 12)])),
         const SizedBox(height: Space.sm),
-        Text(body, style: t.bodyLarge?.copyWith(color: Colors.white.withValues(alpha: 0.85))),
+        Text(body, textAlign: TextAlign.center, style: t.bodyLarge?.copyWith(color: Colors.white.withValues(alpha: 0.88))),
         const SizedBox(height: Space.lg),
         ...children,
       ],
@@ -137,6 +160,7 @@ class _Welcome extends StatelessWidget {
       body: l.obWelcomeBody,
       children: [
         Wrap(
+          alignment: WrapAlignment.center,
           spacing: Space.xs,
           children: [
             _LangChip(code: 'ar', label: l.arabic, selected: s.settings.localeCode == 'ar'),

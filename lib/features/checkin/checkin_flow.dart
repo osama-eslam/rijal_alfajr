@@ -48,10 +48,10 @@ Future<void> startFajrCheckin(BuildContext context) async {
     }
   }
 
-  final showAd = await progress.checkinFajr(t, place, s.firstUse);
+  await progress.checkinFajr(t, place);
   if (!context.mounted) return;
+  AdsService.instance.lastCelebration = DateTime.now(); // never an ad right after celebrating
   await showCelebration(context, title: l.celebrateTitle, body: l.celebrateBody);
-  if (showAd) AdsService.instance.showInterstitial();
 }
 
 class _PlaceSheet extends StatelessWidget {

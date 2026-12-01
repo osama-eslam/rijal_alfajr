@@ -25,13 +25,16 @@
 - Android reboot: alarm plugin + flutter_local_notifications boot receivers restore schedules; app also reschedules on every open/resume and any settings change.
 - iOS: max 64 pending notifications → budget 60, soonest first, alarm chains prioritised (≈2.5 days of 5-notification chains with 3 alarms; ~4 days with Fajr only). Reschedule on every open.
 - iOS: no Critical Alerts; Time-Sensitive entitlement added (`ios/Runner/Runner.entitlements`).
+- Default theme is Dark (navy + gold); all tab screens share a gradient + eight-point-star lattice backdrop; floating glass nav bar.
+- Alarm tones regenerated calmer (slow pentatonic over a warm pad); recorded adhans from the user's family will be added as extra `AlarmSound` entries (no downloaded adhan, for rights).
 - Alarm volume 0.9 with 12 s fade-in ("soft rising"); 3 generated tones, 20 s, 22.05 kHz WAV (also copied to ios/Runner/Sounds and added to the Xcode Resources phase).
 - Adding an adhan later = drop the file and add one line in `AlarmSound.all` (constants.dart).
 - Alarm screen stop challenge default = hold 3 s; snooze 5 min max 2 (configurable per prayer).
 - Show-over-lockscreen is enabled only while the alarm screen is visible (MainActivity channel), never app-wide.
 - Small native channel `rijal_alfajr/system` (Kotlin/Swift) replaces extra packages for keep-screen-on and settings deep links.
-- Ads: UMP consent → (iOS) ATT → MobileAds.initialize; `ageRestrictedTreatment: unspecified` (not child-directed; the old tagForChildDirectedTreatment is deprecated in v9).
-- Ads start only after onboarding; banners on Home, Stats, Quran index only; interstitial only after Fajr check-in (every 3rd, ≥10 min apart, not in the first 3 days).
+- Ads: UMP consent → (iOS) ATT → MobileAds.initialize; not child-directed (no age tag set).
+- Ads (v2 policy): real ids only with `--dart-define=REAL_ADS=true` and non-debug; banners on Home, Stats, Quran index, Challenge, Settings (16 dp gap, hidden when ad-free); opt-in rewarded = 24 h ad-free; interstitial max 1/day, not in first 7 days, not within 20 min after adhan / 60 s after open / 3 min after a celebration, only when leaving Stats or Challenge to Home; maxAdContentRating G; Settings → Privacy & ad choices reopens UMP.
+- Optional 'unlock a premium theme for 7 days' reward was not implemented (all themes are free).
 - Nearest mosque = Google Maps search URL (`query=mosque`) via url_launcher; Maps uses the device location itself.
 - Living sky: keyframed gradient driven by real prayer times; stars twinkle only at night (ticker stops by day); inactive tabs have TickerMode disabled.
 - Hijri date from `hijri` package (Umm al-Qura tables), month names from ARB; no local moon-sighting adjustment in v1.

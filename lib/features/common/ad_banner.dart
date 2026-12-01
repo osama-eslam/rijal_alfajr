@@ -21,6 +21,7 @@ class _AdBannerState extends State<AdBanner> {
   void initState() {
     super.initState();
     AdsService.instance.ready.addListener(_maybeLoad);
+    AdsService.instance.adFree.addListener(_onAdFree);
   }
 
   @override
@@ -29,8 +30,12 @@ class _AdBannerState extends State<AdBanner> {
     _maybeLoad();
   }
 
+  void _onAdFree() {
+    if (mounted) setState(() {});
+  }
+
   Future<void> _maybeLoad() async {
-    if (!AdsService.instance.ready.value || !mounted) return;
+    if (!AdsService.instance.ready.value || AdsService.instance.adFree.value || !mounted) return;
     final w = MediaQuery.sizeOf(context).width.truncate();
     if (_ad != null && _width == w) return;
     _width = w;
@@ -62,6 +67,7 @@ class _AdBannerState extends State<AdBanner> {
   @override
   void dispose() {
     AdsService.instance.ready.removeListener(_maybeLoad);
+    AdsService.instance.adFree.removeListener(_onAdFree);
     _ad?.dispose();
     super.dispose();
   }
@@ -69,9 +75,10 @@ class _AdBannerState extends State<AdBanner> {
   @override
   Widget build(BuildContext context) {
     final ad = _ad;
-    if (!_loaded || ad == null) return const SizedBox.shrink();
-    return SafeArea(
-      top: false,
+    if (!_loaded || ad == null || AdsService.instance.adFree.value) return const SizedBox.shrink();
+    // 16 dp breathing room from any button above.
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
       child: SizedBox(
         width: ad.size.width.toDouble(),
         height: ad.size.height.toDouble(),

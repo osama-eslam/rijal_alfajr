@@ -329,5 +329,14 @@
   "compassUnavailable": "This device has no compass",
   "qiblaAligned": "You are facing the Qibla",
   "qiblaBearing": "Qibla is {deg}° from north",
-  "empty": "Nothing here yet"
+  "empty": "Nothing here yet",
+  "supportTitle": "Support the app",
+  "supportBody": "Watch a short ad to remove ads for 24 hours",
+  "supportButton": "Watch",
+  "supportThanks": "Jazak Allahu khayran! Ad-free for 24 hours",
+  "supportUnavailable": "No ad available right now, try later",
+  "adFreeActive": "Ad-free until {time} — thanks for your support",
+  "privacyAdChoices": "Privacy & ad choices",
+  "privacyAdChoicesDesc": "Change your ad consent",
+  "adhanBy": "Adhan — {name}"
 }

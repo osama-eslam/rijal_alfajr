@@ -31,11 +31,14 @@ class SkyKey {
 
 /// Computes the sky for [now] from real prayer times (pure, testable).
 class SkyModel {
-  SkyModel(this.now, this.t);
+  SkyModel(this.now, this.t, {this.fixed});
   final DateTime now;
   final DayTimes t;
+  final SkyKey? fixed;
 
-  SkyKey get key {
+  SkyKey get key => fixed ?? _computed;
+
+  SkyKey get _computed {
     final frames = <(DateTime, SkyKey)>[
       (t.fajr.subtract(const Duration(minutes: 45)), SkyKey.night),
       (t.fajr.add(const Duration(minutes: 15)), SkyKey.predawn),
@@ -60,6 +63,7 @@ class SkyModel {
 
   /// Sun progress 0..1 across the sky, or null when below the horizon.
   double? get sun {
+    if (fixed != null) return null;
     if (now.isBefore(t.sunrise) || now.isAfter(t.maghrib)) return null;
     return now.difference(t.sunrise).inSeconds / t.maghrib.difference(t.sunrise).inSeconds;
   }
@@ -67,8 +71,10 @@ class SkyModel {
 
 /// Hero background: animated sky driven by real prayer times.
 class LivingSky extends StatefulWidget {
-  const LivingSky({super.key, required this.times, this.scroll, this.height = 360, this.child});
+  const LivingSky({super.key, required this.times, this.scroll, this.height = 360, this.child, this.fixed, this.scrim = false});
   final DayTimes times;
+  final SkyKey? fixed;
+  final bool scrim;
   final ValueListenable<double>? scroll;
   final double height;
   final Widget? child;
@@ -93,7 +99,7 @@ class _LivingSkyState extends State<LivingSky> with SingleTickerProviderStateMix
   }
 
   void _syncAnim() {
-    final stars = SkyModel(_now, widget.times).key.stars;
+    final stars = SkyModel(_now, widget.times, fixed: widget.fixed).key.stars;
     if (stars > 0.05) {
       if (!_twinkle.isAnimating) _twinkle.repeat();
     } else {
@@ -117,7 +123,7 @@ class _LivingSkyState extends State<LivingSky> with SingleTickerProviderStateMix
   @override
   Widget build(BuildContext context) {
     _syncAnim();
-    final model = SkyModel(_now, widget.times);
+    final model = SkyModel(_now, widget.times, fixed: widget.fixed);
     return SizedBox(
       height: widget.height,
       child: Stack(
@@ -132,6 +138,17 @@ class _LivingSkyState extends State<LivingSky> with SingleTickerProviderStateMix
               ),
             ),
           ),
+          if (widget.scrim)
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0x99040A18), Color(0x00040A18), Color(0x00040A18), Color(0xCC060E22)],
+                  stops: [0, 0.35, 0.6, 1],
+                ),
+              ),
+            ),
           ?widget.child,
         ],
       ),
@@ -187,12 +204,12 @@ class SkyPainter extends CustomPainter {
     // sun or moon
     final sun = model.sun;
     if (sun != null) {
-      final x = size.width * (0.12 + 0.76 * sun);
-      final y = size.height * (0.78 - math.sin(sun * math.pi) * 0.55) - off * 0.25;
+      final x = size.width * (0.08 + 0.84 * sun);
+      final y = size.height * (0.62 - math.sin(sun * math.pi) * 0.5) - off * 0.25;
       final c = Offset(x, y);
-      canvas.drawCircle(c, 46, Paint()..color = const Color(0xFFFFE2A0).withValues(alpha: 0.18));
-      canvas.drawCircle(c, 28, Paint()..color = const Color(0xFFFFE9B5).withValues(alpha: 0.35));
-      canvas.drawCircle(c, 17, Paint()..color = const Color(0xFFFFF1C9));
+      canvas.drawCircle(c, 30, Paint()..color = const Color(0xFFFFE2A0).withValues(alpha: 0.14));
+      canvas.drawCircle(c, 19, Paint()..color = const Color(0xFFFFE9B5).withValues(alpha: 0.3));
+      canvas.drawCircle(c, 12, Paint()..color = const Color(0xFFFFF1C9));
     } else {
       final c = Offset(size.width * 0.8, size.height * 0.2 - off * 0.2);
       final moon = Path()..addOval(Rect.fromCircle(center: c, radius: 18));
@@ -235,5 +252,5 @@ class SkyPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(SkyPainter o) => o.model.now != model.now || o.model.t != model.t;
+  bool shouldRepaint(SkyPainter o) => o.model.now != model.now || o.model.t != model.t || o.model.fixed != model.fixed;
 }

@@ -40,6 +40,7 @@ class _AlarmsScreenState extends State<AlarmsScreen> {
     final s = context.watch<SettingsController>();
     final st = s.settings;
     return Scaffold(
+      backgroundColor: Colors.transparent,
       appBar: AppBar(title: Text(l.alarmsTitle)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(Space.md, 0, Space.md, Space.xl),
@@ -163,21 +164,40 @@ class AlarmConfigCard extends StatelessWidget {
     final adhan = s.today.of(prayer);
     return GlassCard(
       margin: const EdgeInsets.only(top: Space.sm),
+      glow: cfg.enabled && prayer == Prayer.fajr ? Palette.gold : null,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(prayer == Prayer.fajr ? Icons.nightlight_round : Icons.wb_twilight_rounded, color: c.accent),
-              const SizedBox(width: Space.xs),
+              Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: Palette.prayerGradient(prayer.index),
+                  boxShadow: cfg.enabled ? Elev.glow(Palette.gold, 0.3) : null,
+                ),
+                child: Icon(prayerIcon(prayer.index), color: Colors.white, size: 26),
+              ),
+              const SizedBox(width: Space.sm),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(l.alarmFor(l.prayer(prayer)), style: t.titleMedium),
+                    AnimatedDefaultTextStyle(
+                      duration: const Duration(milliseconds: 250),
+                      style: (t.headlineMedium ?? const TextStyle()).copyWith(
+                        color: cfg.enabled ? c.accent : c.muted,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                        height: 1.15,
+                      ),
+                      child: Text(Fmt.time(adhan.subtract(Duration(minutes: cfg.enabled ? cfg.minutesBefore : 0)), context.lang)),
+                    ),
                     Text(
                       cfg.enabled
-                          ? '${cfg.minutesBefore == 0 ? l.atAdhan : l.minutesBefore(cfg.minutesBefore)} · ${Fmt.time(adhan.subtract(Duration(minutes: cfg.minutesBefore)), context.lang)}'
+                          ? '${cfg.minutesBefore == 0 ? l.atAdhan : l.minutesBefore(cfg.minutesBefore)} · ${l.adhanAt(Fmt.time(adhan, context.lang))}'
                           : l.adhanAt(Fmt.time(adhan, context.lang)),
                       style: t.bodySmall,
                     ),
@@ -218,7 +238,7 @@ class AlarmConfigCard extends StatelessWidget {
                             for (final snd in AlarmSound.all)
                               AppChip(
                                 icon: Icons.music_note_rounded,
-                                label: l.soundName(snd.id),
+                                label: snd.by != null ? l.adhanBy(snd.by!) : l.soundName(snd.id),
                                 selected: cfg.sound == snd.id,
                                 onTap: () => set(cfg.copyWith(sound: snd.id)),
                               ),

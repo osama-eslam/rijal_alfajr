@@ -23,7 +23,7 @@ def info_plist():
     d['NSUserTrackingUsageDescription'] = (
         'نستخدم معرّف الإعلانات لعرض إعلانات أكثر ملاءمة تدعم بقاء التطبيق مجانيًا. '
         'Your advertising identifier helps show more relevant ads that keep the app free.')
-    # REPLACE_ME: AdMob iOS App ID (Google's official TEST id)
+    # REPLACE_ME_IOS: AdMob iOS App ID (Google's official TEST id until the iOS app exists in AdMob)
     d['GADApplicationIdentifier'] = 'ca-app-pub-3940256099942544~1458002511'
     d['SKAdNetworkItems'] = [{'SKAdNetworkIdentifier': 'cstr6suwn9.skadnetwork'}]
     d['UIBackgroundModes'] = ['audio', 'fetch']
