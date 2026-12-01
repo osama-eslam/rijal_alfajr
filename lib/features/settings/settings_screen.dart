@@ -205,6 +205,31 @@ class SettingsScreen extends StatelessWidget {
           ]),
           SectionHeader(l.quranSettings, icon: Icons.menu_book_outlined),
           group([
+            ListTile(
+              leading: const Icon(Icons.record_voice_over_rounded),
+              title: Text(l.reciter),
+              subtitle: Text('${l.reciterName(st.reciter)}\n${l.recitationSource}'),
+              isThreeLine: true,
+              onTap: () async {
+                final id = await showModalBottomSheet<String>(
+                  context: context,
+                  builder: (ctx) => SafeArea(
+                    child: ListView(
+                      shrinkWrap: true,
+                      children: [
+                        for (final r in Reciter.all)
+                          ListTile(
+                            title: Text(l.reciterName(r.id)),
+                            trailing: r.id == st.reciter ? const Icon(Icons.check_rounded) : null,
+                            onTap: () => Navigator.pop(ctx, r.id),
+                          ),
+                      ],
+                    ),
+                  ),
+                );
+                if (id != null) await s.update((x) => x.copyWith(reciter: id), reschedule: false);
+              },
+            ),
             SwitchListTile(
               secondary: const Icon(Icons.light_mode_outlined),
               title: Text(l.keepScreenOn),

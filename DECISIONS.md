@@ -49,3 +49,4 @@
 - "My prayers today" checklist (✓ / ✗ per obligatory prayer); `missed` is stored as its own status and never counts as prayed.
 - UI digits are Latin everywhere for consistency; Quran ayah markers keep Arabic-Indic digits.
 - Settings → "Sound lab" is TEMPORARY (preview via native MediaPlayer / AVAudioPlayer) — remove before release.
+- Quran reader gestures: tap = ayah menu, double-tap = online recitation (everyayah.com, reciter chosen in Settings, mini player bar), long-press = tafsir/translation sheet. Ayah hit-testing uses RenderParagraph text offsets (one GestureDetector per paragraph).

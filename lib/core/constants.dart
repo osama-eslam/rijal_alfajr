@@ -88,3 +88,23 @@ class AyahVoice {
 
   static AyahVoice random() => all[DateTime.now().microsecondsSinceEpoch % all.length];
 }
+
+/// Online per-ayah recitation (everyayah.com). Needs internet; nothing is bundled.
+/// Check each reciter's usage terms before release (see STORE_CHECKLIST).
+class Reciter {
+  const Reciter(this.id, this.folder);
+  final String id; // ARB select key in `reciterName`
+  final String folder;
+
+  static const List<Reciter> all = [
+    Reciter('husary', 'Husary_128kbps'),
+    Reciter('minshawy', 'Minshawy_Murattal_128kbps'),
+    Reciter('alafasy', 'Alafasy_128kbps'),
+    Reciter('abdulbasit', 'Abdul_Basit_Murattal_192kbps'),
+  ];
+
+  static Reciter byId(String id) => all.firstWhere((r) => r.id == id, orElse: () => all.first);
+
+  String url(int surah, int ayah) =>
+      'https://everyayah.com/data/$folder/${surah.toString().padLeft(3, '0')}${ayah.toString().padLeft(3, '0')}.mp3';
+}

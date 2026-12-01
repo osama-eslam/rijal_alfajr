@@ -1217,6 +1217,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splashTagline => 'Wake for Fajr… walk toward the light';
 
   @override
+  String get reciter => 'Reciter';
+
+  @override
+  String reciterName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'husary': 'Mahmoud Khalil Al-Husary',
+      'minshawy': 'Mohamed Siddiq Al-Minshawi',
+      'alafasy': 'Mishary Rashid Alafasy',
+      'abdulbasit': 'Abdul Basit Abdul Samad',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String reciting(Object ayah) {
+    return 'Reciting $ayah';
+  }
+
+  @override
+  String get recitationLoading => 'Loading recitation…';
+
+  @override
+  String get recitationError =>
+      'Could not play the recitation. An internet connection is needed.';
+
+  @override
+  String get quranGestures =>
+      'Double-tap an ayah to hear it, long-press for its tafsir';
+
+  @override
+  String get recitationSource => 'Recitations stream from everyayah.com';
+
+  @override
   String get empty => 'Nothing here yet';
 
   @override

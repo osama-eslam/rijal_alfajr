@@ -11,6 +11,9 @@
 4. Test on a real phone: "Alarms → Test alarm in 10 seconds" with the screen locked, then a real Fajr alarm.
 5. Capture screenshots from the test APK (Home, Check-in, Alarms, Quran reader, Adhkar, Stats) — phone 1080×1920 or larger, 2–8 per language.
 
+## 0.05 Quran recitation (online)
+- Double-tap an ayah streams that ayah from everyayah.com (Husary, Minshawi, Alafasy, Abdul Basit). Before release, confirm the usage terms for streaming these recitations in an ad-supported app (contact the site / rights holders) and keep the "Recitations stream from everyayah.com" credit visible in Settings. If in doubt, remove reciters you cannot confirm from `Reciter.all` in `lib/core/constants.dart`.
+
 ## 0.1 AdMob (manual)
 a. Upload `store/app-ads.txt` to the ROOT of the developer website you put in the store listing (e.g. `https://your-site.com/app-ads.txt`).
 b. AdMob → Blocking controls → Sensitive categories: block Dating, Gambling, Alcohol, Politics, Beauty/Weight-loss, and "Religion & Spirituality" / other-faith categories where available. Also General categories: block anything not family-safe. (The app already requests max content rating **G**.)

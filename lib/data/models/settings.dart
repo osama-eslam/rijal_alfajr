@@ -83,6 +83,7 @@ class AppSettings {
     this.quranFontSize = 26,
     this.showTranslation = false,
     this.showTafsir = false,
+    this.reciter = 'husary',
     this.onboardingDone = false,
     DateTime? firstUse,
   })  : adjustments = adjustments ?? {for (final p in Prayer.values) p: 0},
@@ -116,6 +117,7 @@ class AppSettings {
   final double quranFontSize;
   final bool showTranslation;
   final bool showTafsir;
+  final String reciter;
   final bool onboardingDone;
   final DateTime firstUse;
 
@@ -143,6 +145,7 @@ class AppSettings {
     double? quranFontSize,
     bool? showTranslation,
     bool? showTafsir,
+    String? reciter,
     bool? onboardingDone,
   }) =>
       AppSettings(
@@ -166,6 +169,7 @@ class AppSettings {
         quranFontSize: quranFontSize ?? this.quranFontSize,
         showTranslation: showTranslation ?? this.showTranslation,
         showTafsir: showTafsir ?? this.showTafsir,
+        reciter: reciter ?? this.reciter,
         onboardingDone: onboardingDone ?? this.onboardingDone,
         firstUse: firstUse,
       );
@@ -191,6 +195,7 @@ class AppSettings {
         'qFont': quranFontSize,
         'trans': showTranslation,
         'tafsir': showTafsir,
+        'reciter': reciter,
         'onb': onboardingDone,
         'first': firstUse.toIso8601String(),
       };
@@ -231,6 +236,7 @@ class AppSettings {
       quranFontSize: (j['qFont'] as num?)?.toDouble() ?? 26,
       showTranslation: j['trans'] as bool? ?? false,
       showTafsir: j['tafsir'] as bool? ?? false,
+      reciter: j['reciter'] as String? ?? 'husary',
       onboardingDone: j['onb'] as bool? ?? false,
       firstUse: DateTime.tryParse(j['first'] as String? ?? ''),
     );

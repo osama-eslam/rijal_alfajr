@@ -15,7 +15,7 @@ def info_plist():
     with open(path, 'rb') as f:
         d = plistlib.load(f)
     d['CFBundleDisplayName'] = 'رجال الفجر'
-    d['CFBundleName'] = 'Rijal Al-Fajr'
+    d['CFBundleName'] = 'رجال الفجر'
     d['CFBundleLocalizations'] = ['ar', 'en']
     d['NSLocationWhenInUseUsageDescription'] = (
         'يُستخدم موقعك على جهازك فقط لحساب مواقيت الصلاة واتجاه القبلة والتحقق الاختياري من القرب من مسجدك. '

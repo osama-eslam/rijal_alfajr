@@ -24,6 +24,25 @@ import io.flutter.plugin.common.MethodChannel
  */
 class MainActivity : FlutterActivity() {
     private var player: MediaPlayer? = null
+    private var channel: MethodChannel? = null
+
+    private fun sendState(state: String) {
+        runOnUiThread { channel?.invokeMethod("audioState", state) }
+    }
+
+    /** Streams one recitation (Quran reader double-tap). */
+    private fun playUrl(url: String) {
+        stopAsset()
+        player = MediaPlayer().apply {
+            setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+            setDataSource(url)
+            setOnPreparedListener { it.start(); sendState("playing") }
+            setOnCompletionListener { stopAsset(); sendState("done") }
+            setOnErrorListener { _, _, _ -> stopAsset(); sendState("error"); true }
+            prepareAsync()
+        }
+        sendState("loading")
+    }
 
     /** Plays a Flutter asset (sound preview). The asset is copied to cache so compressed assets work too. */
     private fun playAsset(asset: String) {
@@ -52,11 +71,17 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "rijal_alfajr/system").setMethodCallHandler { call, result ->
+        val ch = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "rijal_alfajr/system")
+        channel = ch
+        ch.setMethodCallHandler { call, result ->
             try {
                 when (call.method) {
                     "playAsset" -> {
                         playAsset(call.arguments as String)
+                        result.success(null)
+                    }
+                    "playUrl" -> {
+                        playUrl(call.arguments as String)
                         result.success(null)
                     }
                     "stopAsset" -> {

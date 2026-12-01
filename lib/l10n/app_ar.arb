@@ -696,6 +696,27 @@
   "play": "تشغيل",
   "stop": "إيقاف",
   "splashTagline": "استيقظ للفجر… وامشِ إلى النور",
+  "reciter": "القارئ",
+  "reciterName": "{id, select, husary{محمود خليل الحصري} minshawy{محمد صديق المنشاوي} alafasy{مشاري راشد العفاسي} abdulbasit{عبد الباسط عبد الصمد} other{}}",
+  "@reciterName": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "reciting": "تلاوة {ayah}",
+  "@reciting": {
+    "placeholders": {
+      "ayah": {
+        "type": "Object"
+      }
+    }
+  },
+  "recitationLoading": "جارٍ تحميل التلاوة…",
+  "recitationError": "تعذّر تشغيل التلاوة. تحتاج اتصالًا بالإنترنت.",
+  "quranGestures": "اضغط مرتين على الآية لسماعها، واضغط مطولًا لتفسيرها",
+  "recitationSource": "التلاوات تُشغَّل أونلاين من everyayah.com",
   "empty": "لا شيء هنا بعد",
   "supportTitle": "ادعم التطبيق",
   "supportBody": "شاهد إعلانًا قصيرًا لإخفاء الإعلانات 24 ساعة",

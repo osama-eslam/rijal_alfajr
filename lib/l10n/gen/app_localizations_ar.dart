@@ -1204,6 +1204,39 @@ class AppLocalizationsAr extends AppLocalizations {
   String get splashTagline => 'استيقظ للفجر… وامشِ إلى النور';
 
   @override
+  String get reciter => 'القارئ';
+
+  @override
+  String reciterName(String id) {
+    String _temp0 = intl.Intl.selectLogic(id, {
+      'husary': 'محمود خليل الحصري',
+      'minshawy': 'محمد صديق المنشاوي',
+      'alafasy': 'مشاري راشد العفاسي',
+      'abdulbasit': 'عبد الباسط عبد الصمد',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String reciting(Object ayah) {
+    return 'تلاوة $ayah';
+  }
+
+  @override
+  String get recitationLoading => 'جارٍ تحميل التلاوة…';
+
+  @override
+  String get recitationError => 'تعذّر تشغيل التلاوة. تحتاج اتصالًا بالإنترنت.';
+
+  @override
+  String get quranGestures =>
+      'اضغط مرتين على الآية لسماعها، واضغط مطولًا لتفسيرها';
+
+  @override
+  String get recitationSource => 'التلاوات تُشغَّل أونلاين من everyayah.com';
+
+  @override
   String get empty => 'لا شيء هنا بعد';
 
   @override

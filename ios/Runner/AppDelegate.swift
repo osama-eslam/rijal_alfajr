@@ -7,6 +7,8 @@ import alarm
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private var previewPlayer: AVAudioPlayer?
+  private var streamPlayer: AVPlayer?
+  private var endObserver: NSObjectProtocol?
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
@@ -32,9 +34,24 @@ import alarm
           self.previewPlayer?.play()
         }
         result(nil)
+      case "playUrl":
+        self.previewPlayer?.stop()
+        if let s = call.arguments as? String, let url = URL(string: s) {
+          let item = AVPlayerItem(url: url)
+          if let o = self.endObserver { NotificationCenter.default.removeObserver(o) }
+          self.endObserver = NotificationCenter.default.addObserver(
+            forName: .AVPlayerItemDidPlayToEndTime, object: item, queue: .main
+          ) { _ in channel.invokeMethod("audioState", arguments: "done") }
+          self.streamPlayer = AVPlayer(playerItem: item)
+          self.streamPlayer?.play()
+          channel.invokeMethod("audioState", arguments: "playing")
+        }
+        result(nil)
       case "stopAsset":
         self.previewPlayer?.stop()
         self.previewPlayer = nil
+        self.streamPlayer?.pause()
+        self.streamPlayer = nil
         result(nil)
       case "keepScreenOn":
         UIApplication.shared.isIdleTimerDisabled = (call.arguments as? Bool) ?? false

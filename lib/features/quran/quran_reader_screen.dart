@@ -1,10 +1,11 @@
 import 'dart:math' as math;
 
-import 'package:flutter/gestures.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/constants.dart';
 import '../../core/design_system/components.dart';
 import '../../core/design_system/tokens.dart';
 import '../../core/l10n.dart';
@@ -48,6 +49,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
   @override
   void dispose() {
     if (_screenOn) SystemChannel.keepScreenOn(false);
+    SystemChannel.stopAsset();
     _current.dispose();
     super.dispose();
   }
@@ -112,6 +114,7 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
           IconButton(tooltip: l.readerOptions, icon: const Icon(Icons.text_fields), onPressed: () => _options(context)),
         ],
       ),
+      bottomNavigationBar: const RecitationBar(),
       body: NotificationListener<ScrollEndNotification>(
         onNotification: (_) {
           _updateVisible(repo);
@@ -155,6 +158,10 @@ class _QuranReaderScreenState extends State<QuranReaderScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(l.readerOptions, style: Theme.of(ctx).textTheme.titleLarge),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: Space.xs),
+                    child: Text(l.quranGestures, textAlign: TextAlign.center, style: Theme.of(ctx).textTheme.bodySmall),
+                  ),
                   Row(
                     children: [
                       Text(l.fontSize),
@@ -211,22 +218,9 @@ class _MushafPage extends StatefulWidget {
 }
 
 class _MushafPageState extends State<_MushafPage> {
-  final List<GestureRecognizer> _recognizers = [];
   List<String>? _tafsir;
   List<String>? _trans;
-
-  void _clearRecognizers() {
-    for (final r in _recognizers) {
-      r.dispose();
-    }
-    _recognizers.clear();
-  }
-
-  @override
-  void dispose() {
-    _clearRecognizers();
-    super.dispose();
-  }
+  AyahRef? _doubleTapRef;
 
   Future<void> _loadLayers(bool tafsir, bool trans) async {
     if (tafsir && _tafsir == null) {
@@ -239,9 +233,75 @@ class _MushafPageState extends State<_MushafPage> {
     }
   }
 
+  /// One paragraph of ayahs. Gestures: tap = menu, double-tap = recite,
+  /// long-press = tafsir. The touched ayah is found from the text offset.
+  Widget _paragraph(List<AyahRef> refs, TextStyle quranStyle, AppColors c, QuranController quran, double fontSize) {
+    final repo = widget.repo;
+    final key = GlobalKey();
+    final spans = <InlineSpan>[];
+    final ranges = <(int, int, AyahRef)>[];
+    var pos = 0;
+    for (final r in refs) {
+      final text = '${repo.displayText(r)} ';
+      final start = pos;
+      final hl = r == widget.highlight;
+      spans.add(TextSpan(text: text, style: hl ? TextStyle(backgroundColor: c.accent.withValues(alpha: 0.18)) : null));
+      pos += text.length;
+      spans.add(WidgetSpan(
+        alignment: PlaceholderAlignment.middle,
+        child: AyahMarker(
+          number: r.ayah,
+          size: fontSize * 1.25,
+          color: repo.isSajda(r) ? Palette.rose : (quran.isBookmarked(r) ? Palette.sunrise : c.accent),
+        ),
+      ));
+      pos += 1;
+      spans.add(const TextSpan(text: ' '));
+      pos += 1;
+      ranges.add((start, pos, r));
+    }
+    AyahRef? hit(Offset local) {
+      final ro = key.currentContext?.findRenderObject();
+      if (ro is! RenderParagraph) return null;
+      final o = ro.getPositionForOffset(local).offset;
+      for (final (s, e, r) in ranges) {
+        if (o >= s && o < e) return r;
+      }
+      return ranges.isEmpty ? null : ranges.last.$3;
+    }
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTapUp: (d) {
+        final r = hit(d.localPosition);
+        if (r != null) showAyahMenu(context, repo, r);
+      },
+      onDoubleTapDown: (d) => _doubleTapRef = hit(d.localPosition),
+      onDoubleTap: () {
+        final r = _doubleTapRef;
+        if (r == null) return;
+        HapticFeedback.selectionClick();
+        RecitationBar.play(context, r);
+      },
+      onLongPressStart: (d) {
+        final r = hit(d.localPosition);
+        if (r == null) return;
+        HapticFeedback.mediumImpact();
+        final surah = repo.surahs[r.surah - 1];
+        _showLayers(context, repo, r, context.l.ayahRef(context.lang == 'ar' ? surah.nameAr : surah.nameTr, r.ayah));
+      },
+      child: RichText(
+        key: key,
+        textAlign: TextAlign.justify,
+        textDirection: TextDirection.rtl,
+        textScaler: MediaQuery.textScalerOf(context),
+        text: TextSpan(style: quranStyle, children: spans),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    _clearRecognizers();
     final st = context.watch<SettingsController>().settings;
     final quran = context.watch<QuranController>();
     final c = AppColors.of(context);
@@ -251,34 +311,11 @@ class _MushafPageState extends State<_MushafPage> {
     final ayahs = repo.ayahsOnPage(widget.page);
     final quranStyle = TextStyle(fontFamily: TypeScale.quran, fontSize: st.quranFontSize, height: 2.15, color: c.quranInk);
 
-    InlineSpan ayahSpan(AyahRef r) {
-      final rec = LongPressGestureRecognizer()..onLongPress = () => showAyahMenu(context, repo, r);
-      _recognizers.add(rec);
-      final hl = r == widget.highlight;
-      final marked = quran.isBookmarked(r);
-      return TextSpan(children: [
-        TextSpan(
-          text: '${repo.displayText(r)} ',
-          recognizer: rec,
-          style: hl ? TextStyle(backgroundColor: c.accent.withValues(alpha: 0.18)) : null,
-        ),
-        WidgetSpan(
-          alignment: PlaceholderAlignment.middle,
-          child: AyahMarker(
-            number: r.ayah,
-            size: st.quranFontSize * 1.25,
-            color: repo.isSajda(r) ? Palette.rose : (marked ? Palette.sunrise : c.accent),
-          ),
-        ),
-        const TextSpan(text: ' '),
-      ]);
-    }
-
     final children = <Widget>[];
-    var run = <InlineSpan>[];
+    var run = <AyahRef>[];
     void flush() {
       if (run.isEmpty) return;
-      children.add(Text.rich(TextSpan(children: run), textAlign: TextAlign.justify, textDirection: TextDirection.rtl, style: quranStyle));
+      children.add(_paragraph(run, quranStyle, c, quran, st.quranFontSize));
       run = [];
     }
 
@@ -288,7 +325,7 @@ class _MushafPageState extends State<_MushafPage> {
         children.add(SurahHeader(surah: repo.surahs[r.surah - 1], bismillah: r.surah != 1 && r.surah != 9 ? repo.bismillah : null));
       }
       if (layers) {
-        children.add(Text.rich(ayahSpan(r), textAlign: TextAlign.justify, textDirection: TextDirection.rtl, style: quranStyle));
+        children.add(_paragraph([r], quranStyle, c, quran, st.quranFontSize));
         final g = repo.globalIndex(r);
         if (st.showTafsir && _tafsir != null) {
           children.add(_LayerText(text: _tafsir![g], rtl: true));
@@ -298,7 +335,7 @@ class _MushafPageState extends State<_MushafPage> {
         }
         children.add(const Divider(height: Space.lg));
       } else {
-        run.add(ayahSpan(r));
+        run.add(r);
       }
     }
     flush();
@@ -478,6 +515,15 @@ Future<void> showAyahMenu(BuildContext context, QuranRepository repo, AyahRef r)
           children: [
             Text(label, style: Theme.of(ctx).textTheme.titleMedium),
             ListTile(
+              leading: const Icon(Icons.play_circle_fill_rounded),
+              title: Text(l.listenAyah),
+              subtitle: Text(l.reciterName(ctx.read<SettingsController>().settings.reciter)),
+              onTap: () {
+                Navigator.pop(ctx);
+                RecitationBar.play(context, r);
+              },
+            ),
+            ListTile(
               leading: const Icon(Icons.copy),
               title: Text(l.copyAyah),
               onTap: () {
@@ -569,4 +615,89 @@ Future<void> _showLayers(BuildContext context, QuranRepository repo, AyahRef r, 
       ),
     ),
   );
+}
+
+
+/// Mini player shown while an ayah is being recited (online, chosen reciter).
+class RecitationBar extends StatelessWidget {
+  const RecitationBar({super.key});
+
+  static final ValueNotifier<AyahRef?> current = ValueNotifier(null);
+
+  static void play(BuildContext context, AyahRef r) {
+    final reciter = Reciter.byId(context.read<SettingsController>().settings.reciter);
+    current.value = r;
+    SystemChannel.playUrl(reciter.url(r.surah, r.ayah));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: Listenable.merge([SystemChannel.audioState, current]),
+      builder: (context, _) {
+        final state = SystemChannel.audioState.value;
+        final r = current.value;
+        final show = r != null && (state == 'loading' || state == 'playing' || state == 'error');
+        final l = context.l;
+        final c = AppColors.of(context);
+        final t = Theme.of(context).textTheme;
+        final repo = context.read<QuranController>().repo;
+        final reciter = context.read<SettingsController>().settings.reciter;
+        return AnimatedSize(
+          duration: const Duration(milliseconds: 250),
+          child: !show || repo == null
+              ? const SizedBox(width: double.infinity)
+              : SafeArea(
+                  top: false,
+                  child: Container(
+                    margin: const EdgeInsets.fromLTRB(Space.md, 0, Space.md, Space.sm),
+                    padding: const EdgeInsets.symmetric(horizontal: Space.md, vertical: Space.xs),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(colors: [c.accent.withValues(alpha: 0.25), c.accent.withValues(alpha: 0.08)]),
+                      borderRadius: Radii.pill,
+                      border: Border.all(color: c.accent.withValues(alpha: 0.5)),
+                    ),
+                    child: Row(
+                      children: [
+                        if (state == 'loading')
+                          const SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5))
+                        else if (state == 'error')
+                          const Icon(Icons.wifi_off_rounded, color: Palette.rose)
+                        else
+                          Icon(Icons.graphic_eq_rounded, color: c.accent),
+                        const SizedBox(width: Space.sm),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                state == 'error'
+                                    ? l.recitationError
+                                    : l.reciting(l.ayahRef(
+                                        context.lang == 'ar' ? repo.surahs[r.surah - 1].nameAr : repo.surahs[r.surah - 1].nameTr,
+                                        r.ayah)),
+                                style: t.titleSmall,
+                                maxLines: 2,
+                              ),
+                              if (state != 'error') Text(l.reciterName(reciter), style: t.bodySmall),
+                            ],
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: l.stop,
+                          icon: Icon(Icons.stop_circle_rounded, color: c.accent, size: 32),
+                          onPressed: () {
+                            current.value = null;
+                            SystemChannel.stopAsset();
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+        );
+      },
+    );
+  }
 }

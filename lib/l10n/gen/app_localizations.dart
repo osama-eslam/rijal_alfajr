@@ -2186,6 +2186,48 @@ abstract class AppLocalizations {
   /// **'استيقظ للفجر… وامشِ إلى النور'**
   String get splashTagline;
 
+  /// No description provided for @reciter.
+  ///
+  /// In ar, this message translates to:
+  /// **'القارئ'**
+  String get reciter;
+
+  /// No description provided for @reciterName.
+  ///
+  /// In ar, this message translates to:
+  /// **'{id, select, husary{محمود خليل الحصري} minshawy{محمد صديق المنشاوي} alafasy{مشاري راشد العفاسي} abdulbasit{عبد الباسط عبد الصمد} other{}}'**
+  String reciterName(String id);
+
+  /// No description provided for @reciting.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلاوة {ayah}'**
+  String reciting(Object ayah);
+
+  /// No description provided for @recitationLoading.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ تحميل التلاوة…'**
+  String get recitationLoading;
+
+  /// No description provided for @recitationError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تشغيل التلاوة. تحتاج اتصالًا بالإنترنت.'**
+  String get recitationError;
+
+  /// No description provided for @quranGestures.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط مرتين على الآية لسماعها، واضغط مطولًا لتفسيرها'**
+  String get quranGestures;
+
+  /// No description provided for @recitationSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'التلاوات تُشغَّل أونلاين من everyayah.com'**
+  String get recitationSource;
+
   /// No description provided for @empty.
   ///
   /// In ar, this message translates to:
