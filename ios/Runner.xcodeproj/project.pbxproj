@@ -7,6 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		724BF5AC5D66A757D1B969C6 /* adhan1.caf in Resources */ = {isa = PBXBuildFile; fileRef = 2DBE345FD3AE53F018A682B8 /* adhan1.caf */; };
+		B3377944A9DF17611AC016CB /* adhan2.caf in Resources */ = {isa = PBXBuildFile; fileRef = 26B841F73703950596434679 /* adhan2.caf */; };
+		501C65F73B31E1693CCB4A7E /* adhan3.caf in Resources */ = {isa = PBXBuildFile; fileRef = BA930348B467980E898DB3EC /* adhan3.caf */; };
+		3BA9CD4CB480F96DB07EAAD6 /* ayah_kid1.caf in Resources */ = {isa = PBXBuildFile; fileRef = 66B441757BF1392C1F54EE7D /* ayah_kid1.caf */; };
+		50CCC715317A49D1FEBEBA95 /* ayah_kid2.caf in Resources */ = {isa = PBXBuildFile; fileRef = C1BC16C5CB805FBC2D007B0E /* ayah_kid2.caf */; };
+		141271E6CD99C25296D28D45 /* ayah_kid3.caf in Resources */ = {isa = PBXBuildFile; fileRef = 3B80F665A684CA956F3B813F /* ayah_kid3.caf */; };
 		11E05F5153618AA0990B6877 /* breeze.wav in Resources */ = {isa = PBXBuildFile; fileRef = 4C760C4563842FA8EACA1852 /* breeze.wav */; };
 		2C9FAAB68473BEB2A188CB51 /* chime.wav in Resources */ = {isa = PBXBuildFile; fileRef = A002106BBA6E62F67E189FAC /* chime.wav */; };
 		5103849C60A2DAA2A0FE4BFF /* dawn.wav in Resources */ = {isa = PBXBuildFile; fileRef = C31E49B033F2AA3BC0120829 /* dawn.wav */; };
@@ -45,6 +51,12 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		2DBE345FD3AE53F018A682B8 /* adhan1.caf */ = {isa = PBXFileReference; lastKnownFileType = file; name = adhan1.caf; path = Sounds/adhan1.caf; sourceTree = "<group>"; };
+		26B841F73703950596434679 /* adhan2.caf */ = {isa = PBXFileReference; lastKnownFileType = file; name = adhan2.caf; path = Sounds/adhan2.caf; sourceTree = "<group>"; };
+		BA930348B467980E898DB3EC /* adhan3.caf */ = {isa = PBXFileReference; lastKnownFileType = file; name = adhan3.caf; path = Sounds/adhan3.caf; sourceTree = "<group>"; };
+		66B441757BF1392C1F54EE7D /* ayah_kid1.caf */ = {isa = PBXFileReference; lastKnownFileType = file; name = ayah_kid1.caf; path = Sounds/ayah_kid1.caf; sourceTree = "<group>"; };
+		C1BC16C5CB805FBC2D007B0E /* ayah_kid2.caf */ = {isa = PBXFileReference; lastKnownFileType = file; name = ayah_kid2.caf; path = Sounds/ayah_kid2.caf; sourceTree = "<group>"; };
+		3B80F665A684CA956F3B813F /* ayah_kid3.caf */ = {isa = PBXFileReference; lastKnownFileType = file; name = ayah_kid3.caf; path = Sounds/ayah_kid3.caf; sourceTree = "<group>"; };
 		4C760C4563842FA8EACA1852 /* breeze.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = breeze.wav; path = Sounds/breeze.wav; sourceTree = "<group>"; };
 		A002106BBA6E62F67E189FAC /* chime.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = chime.wav; path = Sounds/chime.wav; sourceTree = "<group>"; };
 		C31E49B033F2AA3BC0120829 /* dawn.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; name = dawn.wav; path = Sounds/dawn.wav; sourceTree = "<group>"; };
@@ -122,6 +134,12 @@
 		97C146F01CF9000F007C117D /* Runner */ = {
 			isa = PBXGroup;
 			children = (
+				2DBE345FD3AE53F018A682B8 /* adhan1.caf */,
+				26B841F73703950596434679 /* adhan2.caf */,
+				BA930348B467980E898DB3EC /* adhan3.caf */,
+				66B441757BF1392C1F54EE7D /* ayah_kid1.caf */,
+				C1BC16C5CB805FBC2D007B0E /* ayah_kid2.caf */,
+				3B80F665A684CA956F3B813F /* ayah_kid3.caf */,
 				4C760C4563842FA8EACA1852 /* breeze.wav */,
 				A002106BBA6E62F67E189FAC /* chime.wav */,
 				C31E49B033F2AA3BC0120829 /* dawn.wav */,
@@ -229,6 +247,12 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				724BF5AC5D66A757D1B969C6 /* adhan1.caf in Resources */,
+				B3377944A9DF17611AC016CB /* adhan2.caf in Resources */,
+				501C65F73B31E1693CCB4A7E /* adhan3.caf in Resources */,
+				3BA9CD4CB480F96DB07EAAD6 /* ayah_kid1.caf in Resources */,
+				50CCC715317A49D1FEBEBA95 /* ayah_kid2.caf in Resources */,
+				141271E6CD99C25296D28D45 /* ayah_kid3.caf in Resources */,
 				11E05F5153618AA0990B6877 /* breeze.wav in Resources */,
 				2C9FAAB68473BEB2A188CB51 /* chime.wav in Resources */,
 				5103849C60A2DAA2A0FE4BFF /* dawn.wav in Resources */,

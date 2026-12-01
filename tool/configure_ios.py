@@ -56,18 +56,21 @@ def pbxproj():
     if 'CODE_SIGN_ENTITLEMENTS' not in s:
         s = s.replace('PRODUCT_BUNDLE_IDENTIFIER = "$(APP_ID)";',
                       'CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;\n\t\t\t\tPRODUCT_BUNDLE_IDENTIFIER = "$(APP_ID)";')
-    sounds = sorted(f for f in os.listdir(os.path.join(IOS, 'Runner', 'Sounds')) if f.endswith('.wav'))
-    if 'dawn.wav' not in s:
+    sounds = sorted(f for f in os.listdir(os.path.join(IOS, 'Runner', 'Sounds')) if f.endswith(('.wav', '.caf')))
+    new = [snd for snd in sounds if f'path = Sounds/{snd};' not in s]
+    if new:
         build_files, file_refs, group_children, res_children = [], [], [], []
-        for snd in sounds:
+        for snd in new:
             ref, bf = oid('ref' + snd), oid('bf' + snd)
-            file_refs.append(f'\t\t{ref} /* {snd} */ = {{isa = PBXFileReference; lastKnownFileType = audio.wav; name = {snd}; path = Sounds/{snd}; sourceTree = "<group>"; }};\n')
+            kind = 'audio.wav' if snd.endswith('.wav') else 'file'
+            file_refs.append(f'\t\t{ref} /* {snd} */ = {{isa = PBXFileReference; lastKnownFileType = {kind}; name = {snd}; path = Sounds/{snd}; sourceTree = "<group>"; }};\n')
             build_files.append(f'\t\t{bf} /* {snd} in Resources */ = {{isa = PBXBuildFile; fileRef = {ref} /* {snd} */; }};\n')
             group_children.append(f'\t\t\t\t{ref} /* {snd} */,\n')
             res_children.append(f'\t\t\t\t{bf} /* {snd} in Resources */,\n')
-        ent = oid('entitlements')
-        file_refs.append(f'\t\t{ent} /* Runner.entitlements */ = {{isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; }};\n')
-        group_children.append(f'\t\t\t\t{ent} /* Runner.entitlements */,\n')
+        if 'Runner.entitlements */ = {isa = PBXFileReference' not in s:
+            ent = oid('entitlements')
+            file_refs.append(f'\t\t{ent} /* Runner.entitlements */ = {{isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; }};\n')
+            group_children.append(f'\t\t\t\t{ent} /* Runner.entitlements */,\n')
         s = s.replace('/* Begin PBXBuildFile section */\n', '/* Begin PBXBuildFile section */\n' + ''.join(build_files), 1)
         s = s.replace('/* Begin PBXFileReference section */\n', '/* Begin PBXFileReference section */\n' + ''.join(file_refs), 1)
         # Runner group children

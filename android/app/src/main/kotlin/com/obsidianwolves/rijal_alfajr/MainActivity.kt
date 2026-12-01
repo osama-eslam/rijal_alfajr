@@ -5,11 +5,14 @@ import android.app.KeyguardManager
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
+import android.media.AudioAttributes
+import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import android.view.WindowManager
+import io.flutter.FlutterInjector
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -20,11 +23,46 @@ import io.flutter.plugin.common.MethodChannel
  * right system settings pages for the "Alarm not ringing?" screen.
  */
 class MainActivity : FlutterActivity() {
+    private var player: MediaPlayer? = null
+
+    /** Plays a Flutter asset (sound preview). The asset is copied to cache so compressed assets work too. */
+    private fun playAsset(asset: String) {
+        stopAsset()
+        val key = FlutterInjector.instance().flutterLoader().getLookupKeyForAsset(asset)
+        val out = java.io.File(cacheDir, "preview_" + asset.substringAfterLast('/'))
+        if (!out.exists()) assets.open(key).use { input -> out.outputStream().use { input.copyTo(it) } }
+        player = MediaPlayer().apply {
+            setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+            setDataSource(out.absolutePath)
+            setOnCompletionListener { stopAsset() }
+            prepare()
+            start()
+        }
+    }
+
+    private fun stopAsset() {
+        player?.let { try { it.stop() } catch (_: Exception) {}; it.release() }
+        player = null
+    }
+
+    override fun onDestroy() {
+        stopAsset()
+        super.onDestroy()
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "rijal_alfajr/system").setMethodCallHandler { call, result ->
             try {
                 when (call.method) {
+                    "playAsset" -> {
+                        playAsset(call.arguments as String)
+                        result.success(null)
+                    }
+                    "stopAsset" -> {
+                        stopAsset()
+                        result.success(null)
+                    }
                     "keepScreenOn" -> {
                         if (call.arguments == true) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                         else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)

@@ -202,9 +202,18 @@ class AdhkarRepository {
 
   static String hisnSuffix(String locale) => locale == 'ar' ? _hisn : _hisnEn;
 
-  /// Short dua on the alarm screen (Fajr).
-  static const String wakeDua = 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ';
+  /// Waking dua (Fajr alarm screen) and its phrases for the "tap in order" stop challenge.
+  static const List<String> wakeDuaPhrases = ['الْحَمْدُ لِلَّهِ', 'الَّذِي أَحْيَانَا', 'بَعْدَ مَا أَمَاتَنَا', 'وَإِلَيْهِ النُّشُورُ'];
+  static final String wakeDua = wakeDuaPhrases.join(' ');
   static const Source wakeDuaSource = _bukhari;
+}
+
+/// {إِنَّ ٱلصَّلَوٰةَ كَانَتْ عَلَى ٱلْمُؤْمِنِينَ كِتَٰبًا مَّوْقُوتًا} — the closing words of
+/// An-Nisa 4:103, copied verbatim from the bundled Tanzil text (verified by a test).
+class PrayerAyah {
+  PrayerAyah._();
+  static const String text = 'إِنَّ ٱلصَّلَوٰةَ كَانَتْ عَلَى ٱلْمُؤْمِنِينَ كِتَٰبًا مَّوْقُوتًا';
+  static const Source source = Source('النساء ٤:١٠٣', 'An-Nisa 4:103');
 }
 
 /// Home "Hadith/Ayah of the day" — ONLY these texts, verbatim, with source.

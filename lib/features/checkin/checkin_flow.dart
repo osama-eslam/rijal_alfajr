@@ -154,18 +154,19 @@ class _StatusSheetState extends State<_StatusSheet> {
                       PrayerStatus.none => l.statusNone,
                       PrayerStatus.onTime => l.statusOnTime,
                       PrayerStatus.late => l.statusLate,
+                      PrayerStatus.missed => l.statusMissed,
                     },
                     selected: e.status == st,
                     onTap: () => setState(() => e = PrayerEntry(
                           status: st,
-                          congregation: st == PrayerStatus.none ? false : e.congregation,
-                          place: isFajr && st != PrayerStatus.none ? (e.place ?? FajrPlace.home) : null,
+                          congregation: st == PrayerStatus.none || st == PrayerStatus.missed ? false : e.congregation,
+                          place: isFajr && (st == PrayerStatus.onTime || st == PrayerStatus.late) ? (e.place ?? FajrPlace.home) : null,
                           at: e.at,
                         )),
                   ),
               ],
             ),
-            if (isFajr && e.status != PrayerStatus.none) ...[
+            if (isFajr && e.prayed) ...[
               const SizedBox(height: Space.sm),
               Wrap(
                 spacing: Space.xs,
@@ -186,7 +187,7 @@ class _StatusSheetState extends State<_StatusSheet> {
                 ],
               ),
             ],
-            if (!isFajr && e.status != PrayerStatus.none)
+            if (!isFajr && e.prayed)
               SwitchListTile(
                 title: Text(l.inCongregation),
                 value: e.congregation,

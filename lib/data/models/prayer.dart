@@ -47,7 +47,8 @@ class DayTimes {
 }
 
 /// Status of one prayer on one day.
-enum PrayerStatus { none, onTime, late }
+/// `missed` is stored explicitly when the user marks ✗ (index kept last for storage).
+enum PrayerStatus { none, onTime, late, missed }
 
 enum FajrPlace { mosque, home }
 
@@ -68,7 +69,8 @@ class PrayerEntry {
   final bool manual;
   final bool early; // checked in within the first minutes after adhan
 
-  bool get prayed => status != PrayerStatus.none;
+  bool get prayed => status == PrayerStatus.onTime || status == PrayerStatus.late;
+  bool get missed => status == PrayerStatus.missed;
 
   /// Counts toward the Fajr mosque streak: at the mosque, inside the window.
   bool get mosqueOnTime => place == FajrPlace.mosque && status == PrayerStatus.onTime;

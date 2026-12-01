@@ -293,19 +293,19 @@ abstract class AppLocalizations {
   /// No description provided for @greetingNight.
   ///
   /// In ar, this message translates to:
-  /// **'ليلة طيبة'**
+  /// **'ليلة هانئة… والفجر قريب'**
   String get greetingNight;
 
   /// No description provided for @greetingMorning.
   ///
   /// In ar, this message translates to:
-  /// **'صباح الخير'**
+  /// **'صباح النور والبركة'**
   String get greetingMorning;
 
   /// No description provided for @greetingEvening.
   ///
   /// In ar, this message translates to:
-  /// **'مساء الخير'**
+  /// **'مساء الطمأنينة'**
   String get greetingEvening;
 
   /// No description provided for @nextPrayer.
@@ -335,7 +335,7 @@ abstract class AppLocalizations {
   /// No description provided for @checkinTitle.
   ///
   /// In ar, this message translates to:
-  /// **'أين صليت الفجر اليوم؟'**
+  /// **'أين أدّيت صلاة الفجر اليوم؟'**
   String get checkinTitle;
 
   /// No description provided for @checkinAtMosque.
@@ -377,13 +377,13 @@ abstract class AppLocalizations {
   /// No description provided for @checkedInMosque.
   ///
   /// In ar, this message translates to:
-  /// **'صليت الفجر في المسجد اليوم'**
+  /// **'صلّيت الفجر في بيت الله اليوم، هنيئًا لك'**
   String get checkedInMosque;
 
   /// No description provided for @checkedInHome.
   ///
   /// In ar, this message translates to:
-  /// **'صليت الفجر اليوم'**
+  /// **'صلّيت الفجر اليوم، تقبّل الله منك'**
   String get checkedInHome;
 
   /// No description provided for @checkedInLate.
@@ -461,7 +461,7 @@ abstract class AppLocalizations {
   /// No description provided for @dailyMessageTitle.
   ///
   /// In ar, this message translates to:
-  /// **'من نور الوحي'**
+  /// **'نورٌ لقلبك اليوم'**
   String get dailyMessageTitle;
 
   /// No description provided for @hijriSuffix.
@@ -479,7 +479,7 @@ abstract class AppLocalizations {
   /// No description provided for @celebrateBody.
   ///
   /// In ar, this message translates to:
-  /// **'خطوة جديدة في طريق رجال الفجر'**
+  /// **'خطوةٌ جديدة في طريق النور مع رجال الفجر'**
   String get celebrateBody;
 
   /// No description provided for @tooFar.
@@ -551,7 +551,7 @@ abstract class AppLocalizations {
   /// No description provided for @obWelcomeBody.
   ///
   /// In ar, this message translates to:
-  /// **'رفيقك اليومي للاستيقاظ لصلاة الفجر، والذهاب إلى المسجد، والثبات عليها مع إخوانك في حملة «رجال الفجر». مواقيت دقيقة بلا إنترنت، ومنبهات ذكية، وأذكار، ومصحف كامل.'**
+  /// **'رفيقك كل يوم لتستيقظ للفجر، وتمشي إلى المسجد، وتثبت مع إخوانك في حملة «رجال الفجر». أذان بأصوات قريبة من قلبك، ومواقيت دقيقة بلا إنترنت، وأذكار، ومصحف كامل.'**
   String get obWelcomeBody;
 
   /// No description provided for @obLocationTitle.
@@ -785,7 +785,7 @@ abstract class AppLocalizations {
   /// No description provided for @soundName.
   ///
   /// In ar, this message translates to:
-  /// **'{id, select, dawn{فجر هادئ} breeze{نسيم} chime{أجراس} other{نغمة}}'**
+  /// **'{id, select, adhan1{الأذان — الصوت الأول} adhan2{الأذان — الصوت الثاني} adhan3{الأذان — الصوت الثالث} dawn{فجر هادئ} breeze{نسيم} chime{أجراس} other{نغمة}}'**
   String soundName(String id);
 
   /// No description provided for @vibrate.
@@ -1019,7 +1019,7 @@ abstract class AppLocalizations {
   /// No description provided for @alarmStopped.
   ///
   /// In ar, this message translates to:
-  /// **'صباح النور. توضأ وتوكل على الله.'**
+  /// **'صباح النور. توضّأ وامشِ إلى بيت الله بسكينة'**
   String get alarmStopped;
 
   /// No description provided for @channelReminders.
@@ -1145,7 +1145,7 @@ abstract class AppLocalizations {
   /// No description provided for @adhkarDone.
   ///
   /// In ar, this message translates to:
-  /// **'أتممت الأذكار، تقبّل الله منك'**
+  /// **'أتممت أذكارك، جعلها الله نورًا لك'**
   String get adhkarDone;
 
   /// No description provided for @reset.
@@ -1535,7 +1535,7 @@ abstract class AppLocalizations {
   /// No description provided for @challengeEncourage.
   ///
   /// In ar, this message translates to:
-  /// **'كل فجر في المسجد يقرّبك من الهدف. استمر!'**
+  /// **'كل فجرٍ تشهده في المسجد خطوة نحو الهدف. استمر، فالله يرى سعيك'**
   String get challengeEncourage;
 
   /// No description provided for @challengeDone.
@@ -1637,7 +1637,7 @@ abstract class AppLocalizations {
   /// No description provided for @noRankYet.
   ///
   /// In ar, this message translates to:
-  /// **'ابدأ أول 3 أيام لتنال أول رتبة'**
+  /// **'أول 3 أيام في المسجد تمنحك أول رتبة'**
   String get noRankYet;
 
   /// No description provided for @nextRankIn.
@@ -1667,7 +1667,7 @@ abstract class AppLocalizations {
   /// No description provided for @emptyStats.
   ///
   /// In ar, this message translates to:
-  /// **'لا توجد بيانات بعد. سجّل أول فجر وسترى تقدمك هنا.'**
+  /// **'صفحتك بيضاء تنتظر أول فجر… ابدأ غدًا بإذن الله'**
   String get emptyStats;
 
   /// No description provided for @rankBeginner.
@@ -2071,6 +2071,114 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اتجاه القبلة {deg}° من الشمال'**
   String qiblaBearing(Object deg);
+
+  /// No description provided for @myPrayersTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلواتي اليوم'**
+  String get myPrayersTitle;
+
+  /// No description provided for @myPrayersAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما شاء الله! أتممت فروضك الخمسة اليوم، تقبّل الله منك'**
+  String get myPrayersAll;
+
+  /// No description provided for @myPrayersSome.
+  ///
+  /// In ar, this message translates to:
+  /// **'{n} من 5 — أكمل يومك بالصلاة'**
+  String myPrayersSome(Object n);
+
+  /// No description provided for @myPrayersNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل صلاةٍ موعدٌ مع الله، فلا تفوّت موعدك'**
+  String get myPrayersNone;
+
+  /// No description provided for @markDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'صلّيت'**
+  String get markDone;
+
+  /// No description provided for @markMissed.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاتتني'**
+  String get markMissed;
+
+  /// No description provided for @missedComfort.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تحزن، باب الله لا يُغلق، والصلاة القادمة فرصة جديدة'**
+  String get missedComfort;
+
+  /// No description provided for @prayedThanks.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقبّل الله منك'**
+  String get prayedThanks;
+
+  /// No description provided for @notYetTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يحن وقتها بعد'**
+  String get notYetTime;
+
+  /// No description provided for @listenAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'استمع'**
+  String get listenAyah;
+
+  /// No description provided for @statusMissed.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاتتني'**
+  String get statusMissed;
+
+  /// No description provided for @stopDua.
+  ///
+  /// In ar, this message translates to:
+  /// **'رتّب دعاء الاستيقاظ'**
+  String get stopDua;
+
+  /// No description provided for @duaChallengeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط على جمل الدعاء بالترتيب لتتأكد أنك استيقظت'**
+  String get duaChallengeHint;
+
+  /// No description provided for @soundLab.
+  ///
+  /// In ar, this message translates to:
+  /// **'معمل الأصوات (مؤقت للتجربة)'**
+  String get soundLab;
+
+  /// No description provided for @soundLabDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب كل صوت على حدة قبل النشر'**
+  String get soundLabDesc;
+
+  /// No description provided for @ayahVoice.
+  ///
+  /// In ar, this message translates to:
+  /// **'آية الصلاة — صوت الطفل {n}'**
+  String ayahVoice(Object n);
+
+  /// No description provided for @play.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشغيل'**
+  String get play;
+
+  /// No description provided for @stop.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف'**
+  String get stop;
 
   /// No description provided for @empty.
   ///

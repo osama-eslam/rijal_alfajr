@@ -111,14 +111,23 @@ class _AlarmRingScreenState extends State<AlarmRingScreen> with SingleTickerProv
                     Text(Fmt.time(now, context.lang), style: white.displayLarge?.copyWith(fontSize: 64)),
                     if (!isTest) Text(l.adhanAt(Fmt.time(adhan, context.lang)), style: white.titleMedium?.copyWith(color: Palette.goldSoft)),
                     const SizedBox(height: Space.lg),
-                    if (p == Prayer.fajr) ...[
-                      const Text(
+                    if (p == Prayer.fajr && challenge != StopChallenge.dua) ...[
+                      Text(
                         AdhkarRepository.wakeDua,
                         textAlign: TextAlign.center,
                         textDirection: TextDirection.rtl,
-                        style: TextStyle(fontFamily: TypeScale.quran, fontSize: 22, color: Colors.white, height: 1.9),
+                        style: const TextStyle(fontFamily: TypeScale.quran, fontSize: 22, color: Colors.white, height: 1.9),
                       ),
                       Text(AdhkarRepository.wakeDuaSource.of(context.lang), style: white.bodySmall?.copyWith(color: Colors.white60)),
+                    ],
+                    if (p != Prayer.fajr) ...[
+                      const Text(
+                        '﴿${PrayerAyah.text}﴾',
+                        textAlign: TextAlign.center,
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(fontFamily: TypeScale.quran, fontSize: 24, color: Colors.white, height: 2),
+                      ),
+                      Text(PrayerAyah.source.of(context.lang), style: white.bodySmall?.copyWith(color: Palette.goldSoft)),
                     ],
                     const Spacer(),
                     _stopControl(context, challenge, white),
@@ -156,6 +165,8 @@ class _AlarmRingScreenState extends State<AlarmRingScreen> with SingleTickerProv
             child: ProgressRingHold(controller: _hold, label: l.holdToStop),
           ),
         );
+      case StopChallenge.dua:
+        return _DuaChallenge(onDone: _stop);
       case StopChallenge.math:
         return Column(
           children: [
@@ -242,6 +253,102 @@ class ProgressRingHold extends StatelessWidget {
           Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
         ],
       ),
+    );
+  }
+}
+
+
+/// Anti-oversleep: tap the phrases of the waking dua in the right order.
+class _DuaChallenge extends StatefulWidget {
+  const _DuaChallenge({required this.onDone});
+  final VoidCallback onDone;
+
+  @override
+  State<_DuaChallenge> createState() => _DuaChallengeState();
+}
+
+class _DuaChallengeState extends State<_DuaChallenge> {
+  final _phrases = AdhkarRepository.wakeDuaPhrases;
+  late final List<int> _order = List.generate(_phrases.length, (i) => i)..shuffle(math.Random());
+  int _next = 0;
+  int? _wrong;
+
+  void _tap(int i) {
+    if (i == _next) {
+      HapticFeedback.selectionClick();
+      setState(() {
+        _next++;
+        _wrong = null;
+      });
+      if (_next == _phrases.length) {
+        Future.delayed(const Duration(milliseconds: 450), widget.onDone);
+      }
+    } else {
+      HapticFeedback.heavyImpact();
+      setState(() => _wrong = i);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    const quran = TextStyle(fontFamily: TypeScale.quran, fontSize: 21, height: 1.6);
+    return Column(
+      children: [
+        Text(l.duaChallengeHint, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70, fontSize: 13)),
+        const SizedBox(height: Space.sm),
+        // the dua being assembled
+        Container(
+          width: double.infinity,
+          constraints: const BoxConstraints(minHeight: 64),
+          padding: const EdgeInsets.all(Space.sm),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.08),
+            borderRadius: Radii.card,
+            border: Border.all(color: Palette.gold.withValues(alpha: 0.5)),
+          ),
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            textDirection: TextDirection.rtl,
+            children: [
+              for (var i = 0; i < _phrases.length; i++)
+                AnimatedOpacity(
+                  duration: const Duration(milliseconds: 250),
+                  opacity: i < _next ? 1 : 0.18,
+                  child: Text(_phrases[i], style: quran.copyWith(color: i < _next ? Palette.goldSoft : Colors.white)),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: Space.md),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: Space.xs,
+          runSpacing: Space.xs,
+          children: [
+            for (final i in _order)
+              AnimatedScale(
+                duration: const Duration(milliseconds: 200),
+                scale: i < _next ? 0.0 : 1,
+                child: GestureDetector(
+                  onTap: i < _next ? null : () => _tap(i),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    padding: const EdgeInsets.symmetric(horizontal: Space.md, vertical: Space.xs),
+                    decoration: BoxDecoration(
+                      gradient: _wrong == i ? null : Palette.goldGradient,
+                      color: _wrong == i ? Palette.rose : null,
+                      borderRadius: Radii.pill,
+                      boxShadow: Elev.glow(Palette.gold, 0.25),
+                    ),
+                    child: Text(_phrases[i], textDirection: TextDirection.rtl, style: quran.copyWith(color: Palette.navy)),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }

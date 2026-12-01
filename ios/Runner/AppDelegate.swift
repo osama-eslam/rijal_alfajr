@@ -1,10 +1,12 @@
 import Flutter
 import UIKit
+import AVFoundation
 import UserNotifications
 import alarm
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+  private var previewPlayer: AVAudioPlayer?
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
@@ -23,6 +25,17 @@ import alarm
     let channel = FlutterMethodChannel(name: "rijal_alfajr/system", binaryMessenger: registrar.messenger())
     channel.setMethodCallHandler { call, result in
       switch call.method {
+      case "playAsset":
+        if let asset = call.arguments as? String,
+           let path = Bundle.main.path(forResource: registrar.lookupKey(forAsset: asset), ofType: nil) {
+          self.previewPlayer = try? AVAudioPlayer(contentsOf: URL(fileURLWithPath: path))
+          self.previewPlayer?.play()
+        }
+        result(nil)
+      case "stopAsset":
+        self.previewPlayer?.stop()
+        self.previewPlayer = nil
+        result(nil)
       case "keepScreenOn":
         UIApplication.shared.isIdleTimerDisabled = (call.arguments as? Bool) ?? false
         result(nil)

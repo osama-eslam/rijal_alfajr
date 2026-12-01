@@ -110,13 +110,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prayerIsha => 'Isha';
 
   @override
-  String get greetingNight => 'Peaceful night';
+  String get greetingNight => 'A peaceful night… Fajr is near';
 
   @override
-  String get greetingMorning => 'Good morning';
+  String get greetingMorning => 'A morning of light and blessing';
 
   @override
-  String get greetingEvening => 'Good evening';
+  String get greetingEvening => 'An evening of tranquility';
 
   @override
   String get nextPrayer => 'Next prayer';
@@ -156,10 +156,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sunrise has passed: this will be saved as late and won\'t count for the mosque streak. What matters is you prayed — tomorrow is a new chance.';
 
   @override
-  String get checkedInMosque => 'You prayed Fajr at the mosque today';
+  String get checkedInMosque =>
+      'You prayed Fajr in the house of Allah today — congratulations';
 
   @override
-  String get checkedInHome => 'You prayed Fajr today';
+  String get checkedInHome => 'You prayed Fajr today — may Allah accept it';
 
   @override
   String get checkedInLate => 'Fajr logged as late';
@@ -200,7 +201,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareCard => 'Share card';
 
   @override
-  String get dailyMessageTitle => 'Light of the day';
+  String get dailyMessageTitle => 'Light for your heart today';
 
   @override
   String get hijriSuffix => 'AH';
@@ -209,7 +210,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get celebrateTitle => 'May Allah accept it from you';
 
   @override
-  String get celebrateBody => 'One more step with the Men of Fajr';
+  String get celebrateBody =>
+      'One more step on the path of light with the Men of Fajr';
 
   @override
   String tooFar(String m) {
@@ -268,7 +270,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get obWelcomeBody =>
-      'Your daily companion to wake for Fajr, walk to the mosque and stay consistent with the \"Rijal Al-Fajr\" campaign. Offline prayer times, smart alarms, adhkar and a full Quran.';
+      'Your daily companion to wake for Fajr, walk to the mosque and stay steadfast with the \"Rijal Al-Fajr\" campaign. Adhan in voices close to your heart, offline prayer times, adhkar and a full Quran.';
 
   @override
   String get obLocationTitle => 'Your location for prayer times';
@@ -396,6 +398,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String soundName(String id) {
     String _temp0 = intl.Intl.selectLogic(id, {
+      'adhan1': 'Adhan — voice 1',
+      'adhan2': 'Adhan — voice 2',
+      'adhan3': 'Adhan — voice 3',
       'dawn': 'Gentle dawn',
       'breeze': 'Breeze',
       'chime': 'Chimes',
@@ -534,7 +539,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get testAlarmTitle => 'Test alarm';
 
   @override
-  String get alarmStopped => 'Good morning. Make wudu and head out.';
+  String get alarmStopped =>
+      'Good morning. Make wudu and walk to the mosque calmly';
 
   @override
   String get channelReminders => 'Prayer reminders';
@@ -609,7 +615,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get adhkarDone => 'Adhkar complete — may Allah accept';
+  String get adhkarDone =>
+      'Adhkar complete — may Allah make them a light for you';
 
   @override
   String get reset => 'Reset';
@@ -840,7 +847,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get challengeEncourage =>
-      'Every Fajr at the mosque brings you closer. Keep going!';
+      'Every Fajr at the mosque is a step closer. Keep going — Allah sees your effort';
 
   @override
   String get challengeDone =>
@@ -898,7 +905,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rankLabel => 'Your rank';
 
   @override
-  String get noRankYet => 'Reach 3 days for your first rank';
+  String get noRankYet =>
+      'Your first 3 days at the mosque earn your first rank';
 
   @override
   String nextRankIn(Object n, Object rank) {
@@ -916,7 +924,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emptyStats =>
-      'No data yet. Check in your first Fajr to see progress here.';
+      'Your page is waiting for its first Fajr… start tomorrow, in shaa Allah';
 
   @override
   String get rankBeginner => 'Fajr Beginner';
@@ -1141,6 +1149,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String qiblaBearing(Object deg) {
     return 'Qibla is $deg° from north';
   }
+
+  @override
+  String get myPrayersTitle => 'My prayers today';
+
+  @override
+  String get myPrayersAll =>
+      'MashaAllah! All five prayers today — may Allah accept them';
+
+  @override
+  String myPrayersSome(Object n) {
+    return '$n of 5 — complete your day with prayer';
+  }
+
+  @override
+  String get myPrayersNone =>
+      'Every prayer is a meeting with Allah — don\'t miss it';
+
+  @override
+  String get markDone => 'Prayed';
+
+  @override
+  String get markMissed => 'Missed';
+
+  @override
+  String get missedComfort =>
+      'Don\'t lose heart — Allah\'s door never closes; the next prayer is a new chance';
+
+  @override
+  String get prayedThanks => 'May Allah accept it';
+
+  @override
+  String get notYetTime => 'Not time yet';
+
+  @override
+  String get listenAyah => 'Listen';
+
+  @override
+  String get statusMissed => 'Missed';
+
+  @override
+  String get stopDua => 'Order the waking dua';
+
+  @override
+  String get duaChallengeHint =>
+      'Tap the dua phrases in order to make sure you are awake';
+
+  @override
+  String get soundLab => 'Sound lab (temporary, for testing)';
+
+  @override
+  String get soundLabDesc => 'Preview every sound before release';
+
+  @override
+  String ayahVoice(Object n) {
+    return 'Prayer ayah — child voice $n';
+  }
+
+  @override
+  String get play => 'Play';
+
+  @override
+  String get stop => 'Stop';
 
   @override
   String get empty => 'Nothing here yet';

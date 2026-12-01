@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import '../core/constants.dart';
 import '../core/utils/dates.dart';
+import '../data/adhkar_repository.dart';
 import '../data/models/prayer.dart';
 import '../data/models/settings.dart';
 import 'notification_service.dart';
@@ -239,13 +240,17 @@ class AlarmService {
               payload: 'alarm:${(item.id - NotifIds.chainBase) ~/ 10}',
             );
           case PlanKind.reminder:
+            // A child's voice reciting {إن الصلاة كانت على المؤمنين كتابا موقوتا}, rotating daily.
+            final voice = AyahVoice.forDay(Dates.dayIndex(item.at));
             await n.schedule(
               id: item.id,
               at: item.at,
               title: texts.reminderTitle(name),
-              body: formatTime(item.adhan),
-              channel: NotificationService.channelReminders,
-              channelName: texts.channelReminders,
+              body: '﴿${PrayerAyah.text}﴾',
+              channel: 'reminder_${voice.id}',
+              channelName: '${texts.channelReminders} · ${voice.id.substring(9)}',
+              iosSound: voice.iosFile,
+              androidSound: voice.androidRaw,
               timeSensitive: true,
             );
           case PlanKind.adhkar:

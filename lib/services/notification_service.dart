@@ -90,7 +90,8 @@ class NotificationService {
         ?.requestFullScreenIntentPermission();
   }
 
-  NotificationDetails _details(String channel, String channelName, {String? iosSound, bool timeSensitive = false}) =>
+  NotificationDetails _details(String channel, String channelName,
+          {String? iosSound, String? androidSound, bool timeSensitive = false}) =>
       NotificationDetails(
         android: AndroidNotificationDetails(
           channel,
@@ -98,6 +99,8 @@ class NotificationService {
           importance: Importance.high,
           priority: Priority.high,
           category: AndroidNotificationCategory.reminder,
+          sound: androidSound == null ? null : RawResourceAndroidNotificationSound(androidSound),
+          playSound: true,
         ),
         iOS: DarwinNotificationDetails(
           presentAlert: true,
@@ -117,6 +120,7 @@ class NotificationService {
     required String channelName,
     String? payload,
     String? iosSound,
+    String? androidSound,
     bool timeSensitive = false,
     bool dailyRepeat = false,
   }) async {
@@ -126,7 +130,7 @@ class NotificationService {
       await plugin.zonedSchedule(
         id: id,
         scheduledDate: when,
-        notificationDetails: _details(channel, channelName, iosSound: iosSound, timeSensitive: timeSensitive),
+        notificationDetails: _details(channel, channelName, iosSound: iosSound, androidSound: androidSound, timeSensitive: timeSensitive),
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         title: title,
         body: body,

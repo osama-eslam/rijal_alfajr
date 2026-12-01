@@ -18,6 +18,10 @@ class SystemChannel {
   }
 
   static Future<void> keepScreenOn(bool on) => _call('keepScreenOn', on);
+
+  /// Sound preview (Settings → sound lab, Home ayah button).
+  static Future<void> playAsset(String asset) => _call('playAsset', asset);
+  static Future<void> stopAsset() => _call('stopAsset');
   static Future<void> showWhenLocked(bool on) async {
     if (Platform.isAndroid) await _call('showWhenLocked', on);
   }

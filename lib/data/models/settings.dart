@@ -4,13 +4,13 @@ import 'prayer.dart';
 
 enum CalcMethodChoice { egyptian, ummAlQura, muslimWorldLeague, isna, karachi }
 
-enum StopChallenge { none, hold, math }
+enum StopChallenge { none, hold, math, dua }
 
 class AlarmConfig {
   const AlarmConfig({
     required this.enabled,
     required this.minutesBefore,
-    this.sound = 'dawn',
+    this.sound = 'adhan1',
     this.vibrate = true,
     this.snooze = true,
   });
@@ -72,7 +72,7 @@ class AppSettings {
     Map<Prayer, AlarmConfig>? alarms,
     this.dhuhrReminder = false,
     this.ishaReminder = false,
-    this.stopChallenge = StopChallenge.hold,
+    this.stopChallenge = StopChallenge.dua,
     this.adhkarReminder = true,
     this.mosque,
     this.proximityCheck = false,
@@ -91,9 +91,9 @@ class AppSettings {
         firstUse = firstUse ?? DateTime.now();
 
   static final Map<Prayer, AlarmConfig> defaultAlarms = {
-    Prayer.fajr: const AlarmConfig(enabled: true, minutesBefore: 30),
-    Prayer.asr: const AlarmConfig(enabled: false, minutesBefore: 10, sound: 'breeze'),
-    Prayer.maghrib: const AlarmConfig(enabled: false, minutesBefore: 5, sound: 'chime'),
+    Prayer.fajr: const AlarmConfig(enabled: true, minutesBefore: 30, sound: 'adhan1'),
+    Prayer.asr: const AlarmConfig(enabled: false, minutesBefore: 10, sound: 'adhan2'),
+    Prayer.maghrib: const AlarmConfig(enabled: false, minutesBefore: 5, sound: 'adhan3'),
   };
 
   final String localeCode;
@@ -220,7 +220,7 @@ class AppSettings {
       alarms: alarms,
       dhuhrReminder: j['dhuhrR'] as bool? ?? false,
       ishaReminder: j['ishaR'] as bool? ?? false,
-      stopChallenge: byName(StopChallenge.values, j['stop'], StopChallenge.hold),
+      stopChallenge: byName(StopChallenge.values, j['stop'], StopChallenge.dua),
       adhkarReminder: j['adhkarR'] as bool? ?? true,
       mosque: SavedPlace.fromJson(j['mosque']),
       proximityCheck: j['prox'] as bool? ?? false,

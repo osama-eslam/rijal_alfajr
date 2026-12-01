@@ -14,6 +14,7 @@ import '../challenge/challenge_screen.dart';
 import '../onboarding/onboarding_screen.dart';
 import '../common/ad_banner.dart';
 import '../common/support_card.dart';
+import '../../services/system_channel.dart';
 import 'about_screen.dart';
 import 'city_picker.dart';
 
@@ -251,6 +252,37 @@ class SettingsScreen extends StatelessWidget {
           const SizedBox(height: Space.md),
           Text('${AppConstants.nameAr} · ${AppConstants.nameEn}', textAlign: TextAlign.center, style: t.bodySmall),
           const Center(child: AdBanner()),
+          // TEMPORARY sound lab — remove before release.
+          SectionHeader(l.soundLab, icon: Icons.graphic_eq_rounded),
+          group([
+            for (final snd in AlarmSound.all)
+              _SoundRow(label: l.soundName(snd.id), asset: snd.asset),
+            for (var i = 0; i < AyahVoice.all.length; i++)
+              _SoundRow(label: l.ayahVoice('${i + 1}'), asset: AyahVoice.all[i].asset),
+          ]),
+        ],
+      ),
+    );
+  }
+}
+
+
+class _SoundRow extends StatelessWidget {
+  const _SoundRow({required this.label, required this.asset});
+  final String label;
+  final String asset;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return ListTile(
+      leading: const Icon(Icons.music_note_rounded),
+      title: Text(label),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(tooltip: l.play, icon: const Icon(Icons.play_circle_fill_rounded), onPressed: () => SystemChannel.playAsset(asset)),
+          IconButton(tooltip: l.stop, icon: const Icon(Icons.stop_circle_outlined), onPressed: SystemChannel.stopAsset),
         ],
       ),
     );

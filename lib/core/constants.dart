@@ -30,23 +30,41 @@ class AppConstants {
   static const String nearestMosqueUrl = 'https://www.google.com/maps/search/?api=1&query=mosque';
 }
 
-/// Alarm sounds. To add a recorded adhan: drop the file in assets/audio (and a
-/// <=30 s clip with the SAME name in ios/Runner/Sounds) and add ONE line here,
-/// e.g. `AlarmSound('adhan_osama', 'assets/audio/adhan_osama.wav', by: 'المؤذن ١')`.
+/// Alarm sounds. Recorded adhans (family voices, processed by
+/// tool/process_voices.py) + calm generated tones. To add one: put
+/// `<id>.m4a` in assets/audio and `<id>.caf` (<= 30 s) in ios/Runner/Sounds,
+/// add ONE line here and a label in the `soundName` ARB select.
 class AlarmSound {
-  const AlarmSound(this.id, this.asset, {this.by});
+  const AlarmSound(this.id, this.asset, {this.adhan = false});
   final String id;
   final String asset;
-  final String? by; // reciter name for recorded adhans
-  String get iosFile => asset.split('/').last;
+  final bool adhan;
+  String get iosFile => asset.endsWith('.wav') ? asset.split('/').last : '$id.caf';
 
   static const List<AlarmSound> all = [
+    AlarmSound('adhan1', 'assets/audio/adhan1.m4a', adhan: true),
+    AlarmSound('adhan2', 'assets/audio/adhan2.m4a', adhan: true),
+    AlarmSound('adhan3', 'assets/audio/adhan3.m4a', adhan: true),
     AlarmSound('dawn', 'assets/audio/dawn.wav'),
     AlarmSound('breeze', 'assets/audio/breeze.wav'),
     AlarmSound('chime', 'assets/audio/chime.wav'),
-    // AlarmSound('adhan_osama', 'assets/audio/adhan_osama.wav', by: 'المؤذن ١'),
   ];
 
   static AlarmSound byId(String id) =>
       all.firstWhere((s) => s.id == id, orElse: () => all.first);
+}
+
+/// Children reciting {إِنَّ ٱلصَّلَوٰةَ كَانَتْ عَلَى ٱلْمُؤْمِنِينَ كِتَٰبًا مَّوْقُوتًا}
+/// (An-Nisa 4:103) — used as the Dhuhr/Isha reminder sound and on Home.
+class AyahVoice {
+  const AyahVoice(this.id);
+  final String id; // ayah_kidN
+  String get asset => 'assets/audio/$id.m4a';
+  String get iosFile => '$id.caf';
+  String get androidRaw => id; // res/raw/<id>.ogg
+
+  static const List<AyahVoice> all = [AyahVoice('ayah_kid1'), AyahVoice('ayah_kid2'), AyahVoice('ayah_kid3')];
+
+  /// Rotates the three children's voices day by day.
+  static AyahVoice forDay(int dayIndex) => all[dayIndex % all.length];
 }

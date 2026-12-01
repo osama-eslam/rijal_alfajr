@@ -83,6 +83,7 @@ class _AlarmsScreenState extends State<AlarmsScreen> {
                     StopChallenge.none => l.stopNone,
                     StopChallenge.hold => l.stopHold,
                     StopChallenge.math => l.stopMath,
+                    StopChallenge.dua => l.stopDua,
                   },
                   selected: st.stopChallenge == c,
                   onTap: () => s.update((x) => x.copyWith(stopChallenge: c), reschedule: false),
@@ -238,7 +239,7 @@ class AlarmConfigCard extends StatelessWidget {
                             for (final snd in AlarmSound.all)
                               AppChip(
                                 icon: Icons.music_note_rounded,
-                                label: snd.by != null ? l.adhanBy(snd.by!) : l.soundName(snd.id),
+                                label: l.soundName(snd.id),
                                 selected: cfg.sound == snd.id,
                                 onTap: () => set(cfg.copyWith(sound: snd.id)),
                               ),

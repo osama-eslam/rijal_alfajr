@@ -110,13 +110,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get prayerIsha => 'العشاء';
 
   @override
-  String get greetingNight => 'ليلة طيبة';
+  String get greetingNight => 'ليلة هانئة… والفجر قريب';
 
   @override
-  String get greetingMorning => 'صباح الخير';
+  String get greetingMorning => 'صباح النور والبركة';
 
   @override
-  String get greetingEvening => 'مساء الخير';
+  String get greetingEvening => 'مساء الطمأنينة';
 
   @override
   String get nextPrayer => 'الصلاة القادمة';
@@ -133,7 +133,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fajrCheckin => 'سجّل صلاة الفجر';
 
   @override
-  String get checkinTitle => 'أين صليت الفجر اليوم؟';
+  String get checkinTitle => 'أين أدّيت صلاة الفجر اليوم؟';
 
   @override
   String get checkinAtMosque => 'في المسجد';
@@ -155,10 +155,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'مرّ وقت الشروق: ستُسجَّل متأخرة ولا تدخل سلسلة المسجد. المهم أنك صليت، والغد فرصة جديدة.';
 
   @override
-  String get checkedInMosque => 'صليت الفجر في المسجد اليوم';
+  String get checkedInMosque => 'صلّيت الفجر في بيت الله اليوم، هنيئًا لك';
 
   @override
-  String get checkedInHome => 'صليت الفجر اليوم';
+  String get checkedInHome => 'صلّيت الفجر اليوم، تقبّل الله منك';
 
   @override
   String get checkedInLate => 'سُجّلت صلاة الفجر متأخرة';
@@ -199,7 +199,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareCard => 'بطاقة مشاركة';
 
   @override
-  String get dailyMessageTitle => 'من نور الوحي';
+  String get dailyMessageTitle => 'نورٌ لقلبك اليوم';
 
   @override
   String get hijriSuffix => 'هـ';
@@ -208,7 +208,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get celebrateTitle => 'تقبّل الله منك';
 
   @override
-  String get celebrateBody => 'خطوة جديدة في طريق رجال الفجر';
+  String get celebrateBody => 'خطوةٌ جديدة في طريق النور مع رجال الفجر';
 
   @override
   String tooFar(String m) {
@@ -266,7 +266,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get obWelcomeBody =>
-      'رفيقك اليومي للاستيقاظ لصلاة الفجر، والذهاب إلى المسجد، والثبات عليها مع إخوانك في حملة «رجال الفجر». مواقيت دقيقة بلا إنترنت، ومنبهات ذكية، وأذكار، ومصحف كامل.';
+      'رفيقك كل يوم لتستيقظ للفجر، وتمشي إلى المسجد، وتثبت مع إخوانك في حملة «رجال الفجر». أذان بأصوات قريبة من قلبك، ومواقيت دقيقة بلا إنترنت، وأذكار، ومصحف كامل.';
 
   @override
   String get obLocationTitle => 'موقعك لحساب المواقيت';
@@ -393,6 +393,9 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String soundName(String id) {
     String _temp0 = intl.Intl.selectLogic(id, {
+      'adhan1': 'الأذان — الصوت الأول',
+      'adhan2': 'الأذان — الصوت الثاني',
+      'adhan3': 'الأذان — الصوت الثالث',
       'dawn': 'فجر هادئ',
       'breeze': 'نسيم',
       'chime': 'أجراس',
@@ -531,7 +534,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get testAlarmTitle => 'تجربة المنبه';
 
   @override
-  String get alarmStopped => 'صباح النور. توضأ وتوكل على الله.';
+  String get alarmStopped => 'صباح النور. توضّأ وامشِ إلى بيت الله بسكينة';
 
   @override
   String get channelReminders => 'تذكيرات الصلاة';
@@ -606,7 +609,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get adhkarDone => 'أتممت الأذكار، تقبّل الله منك';
+  String get adhkarDone => 'أتممت أذكارك، جعلها الله نورًا لك';
 
   @override
   String get reset => 'تصفير';
@@ -835,7 +838,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get challengeStart => 'تاريخ البدء';
 
   @override
-  String get challengeEncourage => 'كل فجر في المسجد يقرّبك من الهدف. استمر!';
+  String get challengeEncourage =>
+      'كل فجرٍ تشهده في المسجد خطوة نحو الهدف. استمر، فالله يرى سعيك';
 
   @override
   String get challengeDone => 'أتممت التحدي! ثبتك الله.';
@@ -892,7 +896,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rankLabel => 'رتبتك';
 
   @override
-  String get noRankYet => 'ابدأ أول 3 أيام لتنال أول رتبة';
+  String get noRankYet => 'أول 3 أيام في المسجد تمنحك أول رتبة';
 
   @override
   String nextRankIn(Object n, Object rank) {
@@ -909,7 +913,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get legendLate => 'متأخرة';
 
   @override
-  String get emptyStats => 'لا توجد بيانات بعد. سجّل أول فجر وسترى تقدمك هنا.';
+  String get emptyStats => 'صفحتك بيضاء تنتظر أول فجر… ابدأ غدًا بإذن الله';
 
   @override
   String get rankBeginner => 'مبتدئ الفجر';
@@ -1133,6 +1137,67 @@ class AppLocalizationsAr extends AppLocalizations {
   String qiblaBearing(Object deg) {
     return 'اتجاه القبلة $deg° من الشمال';
   }
+
+  @override
+  String get myPrayersTitle => 'صلواتي اليوم';
+
+  @override
+  String get myPrayersAll =>
+      'ما شاء الله! أتممت فروضك الخمسة اليوم، تقبّل الله منك';
+
+  @override
+  String myPrayersSome(Object n) {
+    return '$n من 5 — أكمل يومك بالصلاة';
+  }
+
+  @override
+  String get myPrayersNone => 'كل صلاةٍ موعدٌ مع الله، فلا تفوّت موعدك';
+
+  @override
+  String get markDone => 'صلّيت';
+
+  @override
+  String get markMissed => 'فاتتني';
+
+  @override
+  String get missedComfort =>
+      'لا تحزن، باب الله لا يُغلق، والصلاة القادمة فرصة جديدة';
+
+  @override
+  String get prayedThanks => 'تقبّل الله منك';
+
+  @override
+  String get notYetTime => 'لم يحن وقتها بعد';
+
+  @override
+  String get listenAyah => 'استمع';
+
+  @override
+  String get statusMissed => 'فاتتني';
+
+  @override
+  String get stopDua => 'رتّب دعاء الاستيقاظ';
+
+  @override
+  String get duaChallengeHint =>
+      'اضغط على جمل الدعاء بالترتيب لتتأكد أنك استيقظت';
+
+  @override
+  String get soundLab => 'معمل الأصوات (مؤقت للتجربة)';
+
+  @override
+  String get soundLabDesc => 'جرّب كل صوت على حدة قبل النشر';
+
+  @override
+  String ayahVoice(Object n) {
+    return 'آية الصلاة — صوت الطفل $n';
+  }
+
+  @override
+  String get play => 'تشغيل';
+
+  @override
+  String get stop => 'إيقاف';
 
   @override
   String get empty => 'لا شيء هنا بعد';

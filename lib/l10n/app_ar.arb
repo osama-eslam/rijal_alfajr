@@ -46,9 +46,9 @@
   "prayerAsr": "العصر",
   "prayerMaghrib": "المغرب",
   "prayerIsha": "العشاء",
-  "greetingNight": "ليلة طيبة",
-  "greetingMorning": "صباح الخير",
-  "greetingEvening": "مساء الخير",
+  "greetingNight": "ليلة هانئة… والفجر قريب",
+  "greetingMorning": "صباح النور والبركة",
+  "greetingEvening": "مساء الطمأنينة",
   "nextPrayer": "الصلاة القادمة",
   "nextPrayerIn": "{name} بعد",
   "@nextPrayerIn": {
@@ -60,15 +60,15 @@
   },
   "todayPrayers": "صلوات اليوم",
   "fajrCheckin": "سجّل صلاة الفجر",
-  "checkinTitle": "أين صليت الفجر اليوم؟",
+  "checkinTitle": "أين أدّيت صلاة الفجر اليوم؟",
   "checkinAtMosque": "في المسجد",
   "checkinAtMosqueDesc": "تُحتسب في سلسلة المسجد",
   "checkinAtHome": "في البيت",
   "checkinAtHomeDesc": "تُحتسب صلاة، لا تدخل سلسلة المسجد",
   "checkinNotYet": "لم يؤذَّن للفجر بعد. التسجيل يبدأ من الأذان.",
   "checkinLateNote": "مرّ وقت الشروق: ستُسجَّل متأخرة ولا تدخل سلسلة المسجد. المهم أنك صليت، والغد فرصة جديدة.",
-  "checkedInMosque": "صليت الفجر في المسجد اليوم",
-  "checkedInHome": "صليت الفجر اليوم",
+  "checkedInMosque": "صلّيت الفجر في بيت الله اليوم، هنيئًا لك",
+  "checkedInHome": "صلّيت الفجر اليوم، تقبّل الله منك",
   "checkedInLate": "سُجّلت صلاة الفجر متأخرة",
   "streakDays": "{n} يوم",
   "@streakDays": {
@@ -88,10 +88,10 @@
   "challenge": "التحدي",
   "achievements": "الإنجازات",
   "shareCard": "بطاقة مشاركة",
-  "dailyMessageTitle": "من نور الوحي",
+  "dailyMessageTitle": "نورٌ لقلبك اليوم",
   "hijriSuffix": "هـ",
   "celebrateTitle": "تقبّل الله منك",
-  "celebrateBody": "خطوة جديدة في طريق رجال الفجر",
+  "celebrateBody": "خطوةٌ جديدة في طريق النور مع رجال الفجر",
   "tooFar": "يبدو أنك على بعد {m} متر من مسجدك. سجّل وأنت في المسجد، أو اختر «في البيت».",
   "@tooFar": {
     "placeholders": {
@@ -124,7 +124,7 @@
     }
   },
   "obWelcomeTitle": "أهلًا بك في رجال الفجر",
-  "obWelcomeBody": "رفيقك اليومي للاستيقاظ لصلاة الفجر، والذهاب إلى المسجد، والثبات عليها مع إخوانك في حملة «رجال الفجر». مواقيت دقيقة بلا إنترنت، ومنبهات ذكية، وأذكار، ومصحف كامل.",
+  "obWelcomeBody": "رفيقك كل يوم لتستيقظ للفجر، وتمشي إلى المسجد، وتثبت مع إخوانك في حملة «رجال الفجر». أذان بأصوات قريبة من قلبك، ومواقيت دقيقة بلا إنترنت، وأذكار، ومصحف كامل.",
   "obLocationTitle": "موقعك لحساب المواقيت",
   "obLocationBody": "نحسب المواقيت على جهازك فقط. لا نرسل موقعك لأي جهة.",
   "useGps": "استخدم موقعي الحالي",
@@ -170,7 +170,7 @@
   },
   "minutesBeforeAdhan": "قبل الأذان بـ",
   "sound": "النغمة",
-  "soundName": "{id, select, dawn{فجر هادئ} breeze{نسيم} chime{أجراس} other{نغمة}}",
+  "soundName": "{id, select, adhan1{الأذان — الصوت الأول} adhan2{الأذان — الصوت الثاني} adhan3{الأذان — الصوت الثالث} dawn{فجر هادئ} breeze{نسيم} chime{أجراس} other{نغمة}}",
   "@soundName": {
     "placeholders": {
       "id": {
@@ -257,7 +257,7 @@
     }
   },
   "testAlarmTitle": "تجربة المنبه",
-  "alarmStopped": "صباح النور. توضأ وتوكل على الله.",
+  "alarmStopped": "صباح النور. توضّأ وامشِ إلى بيت الله بسكينة",
   "channelReminders": "تذكيرات الصلاة",
   "channelAdhkar": "أذكار بعد الصلاة",
   "channelWird": "تذكير الورد",
@@ -323,7 +323,7 @@
       }
     }
   },
-  "adhkarDone": "أتممت الأذكار، تقبّل الله منك",
+  "adhkarDone": "أتممت أذكارك، جعلها الله نورًا لك",
   "reset": "تصفير",
   "nextDhikr": "التالي",
   "times": "× {n}",
@@ -514,7 +514,7 @@
   },
   "challengeLength": "مدة التحدي",
   "challengeStart": "تاريخ البدء",
-  "challengeEncourage": "كل فجر في المسجد يقرّبك من الهدف. استمر!",
+  "challengeEncourage": "كل فجرٍ تشهده في المسجد خطوة نحو الهدف. استمر، فالله يرى سعيك",
   "challengeDone": "أتممت التحدي! ثبتك الله.",
   "challengeDaysLeft": "متبقٍ {n} يوم",
   "@challengeDaysLeft": {
@@ -552,7 +552,7 @@
   "noEditsLeft": "استنفدت تعديلات هذا الأسبوع (2 أسبوعيًا).",
   "editOnlyRecent": "يمكن تعديل آخر 7 أيام فقط.",
   "rankLabel": "رتبتك",
-  "noRankYet": "ابدأ أول 3 أيام لتنال أول رتبة",
+  "noRankYet": "أول 3 أيام في المسجد تمنحك أول رتبة",
   "nextRankIn": "{n} يوم لرتبة «{rank}»",
   "@nextRankIn": {
     "placeholders": {
@@ -567,7 +567,7 @@
   "legendMosque": "مسجد",
   "legendHome": "بيت",
   "legendLate": "متأخرة",
-  "emptyStats": "لا توجد بيانات بعد. سجّل أول فجر وسترى تقدمك هنا.",
+  "emptyStats": "صفحتك بيضاء تنتظر أول فجر… ابدأ غدًا بإذن الله",
   "rankBeginner": "مبتدئ الفجر",
   "rankGuardian": "حارس الفجر",
   "rankKnight": "فارس الفجر",
@@ -663,6 +663,38 @@
       }
     }
   },
+  "myPrayersTitle": "صلواتي اليوم",
+  "myPrayersAll": "ما شاء الله! أتممت فروضك الخمسة اليوم، تقبّل الله منك",
+  "myPrayersSome": "{n} من 5 — أكمل يومك بالصلاة",
+  "@myPrayersSome": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "myPrayersNone": "كل صلاةٍ موعدٌ مع الله، فلا تفوّت موعدك",
+  "markDone": "صلّيت",
+  "markMissed": "فاتتني",
+  "missedComfort": "لا تحزن، باب الله لا يُغلق، والصلاة القادمة فرصة جديدة",
+  "prayedThanks": "تقبّل الله منك",
+  "notYetTime": "لم يحن وقتها بعد",
+  "listenAyah": "استمع",
+  "statusMissed": "فاتتني",
+  "stopDua": "رتّب دعاء الاستيقاظ",
+  "duaChallengeHint": "اضغط على جمل الدعاء بالترتيب لتتأكد أنك استيقظت",
+  "soundLab": "معمل الأصوات (مؤقت للتجربة)",
+  "soundLabDesc": "جرّب كل صوت على حدة قبل النشر",
+  "ayahVoice": "آية الصلاة — صوت الطفل {n}",
+  "@ayahVoice": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "play": "تشغيل",
+  "stop": "إيقاف",
   "empty": "لا شيء هنا بعد",
   "supportTitle": "ادعم التطبيق",
   "supportBody": "شاهد إعلانًا قصيرًا لإخفاء الإعلانات 24 ساعة",
