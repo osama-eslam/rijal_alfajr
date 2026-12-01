@@ -1,0 +1,126 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rijal_alfajr/core/utils/dates.dart';
+import 'package:rijal_alfajr/data/models/prayer.dart';
+import 'package:rijal_alfajr/data/models/quran_models.dart';
+import 'package:rijal_alfajr/data/models/settings.dart';
+import 'package:rijal_alfajr/services/ads_service.dart';
+import 'package:rijal_alfajr/services/alarm_service.dart';
+import 'package:rijal_alfajr/services/notification_service.dart';
+import 'package:rijal_alfajr/services/wird_service.dart';
+
+DayTimes times(DateTime d) => DayTimes(
+      date: d,
+      fajr: DateTime(d.year, d.month, d.day, 5, 0),
+      sunrise: DateTime(d.year, d.month, d.day, 6, 30),
+      dhuhr: DateTime(d.year, d.month, d.day, 12, 0),
+      asr: DateTime(d.year, d.month, d.day, 15, 30),
+      maghrib: DateTime(d.year, d.month, d.day, 17, 30),
+      isha: DateTime(d.year, d.month, d.day, 19, 0),
+    );
+
+void main() {
+  group('14-day alarm scheduling', () {
+    final now = DateTime(2026, 1, 15, 0, 0);
+
+    test('default: Fajr only, 30 min before, 14 days', () {
+      final plan = AlarmPlanner.plan(now: now, timesFor: times, settings: AppSettings(adhkarReminder: false));
+      final alarms = plan.where((p) => p.kind == PlanKind.alarm).toList();
+      expect(alarms.length, 14);
+      expect(alarms.first.at, DateTime(2026, 1, 15, 4, 30));
+      expect(alarms.last.at, DateTime(2026, 1, 28, 4, 30));
+      expect(alarms.map((a) => a.id).toSet().length, 14);
+      expect(alarms.every((a) => a.prayer == Prayer.fajr), isTrue);
+    });
+
+    test('Fajr+Asr+Maghrib with past alarms skipped; reminders and adhkar prompts', () {
+      final s = AppSettings(
+        alarms: {
+          Prayer.fajr: const AlarmConfig(enabled: true, minutesBefore: 30),
+          Prayer.asr: const AlarmConfig(enabled: true, minutesBefore: 10),
+          Prayer.maghrib: const AlarmConfig(enabled: true, minutesBefore: 5),
+        },
+        dhuhrReminder: true,
+        ishaReminder: true,
+      );
+      final plan = AlarmPlanner.plan(now: DateTime(2026, 1, 15, 13, 0), timesFor: times, settings: s);
+      expect(plan.where((p) => p.kind == PlanKind.alarm).length, 41); // today's Fajr already passed
+      expect(plan.where((p) => p.kind == PlanKind.reminder).length, 27); // today's Dhuhr passed
+      expect(plan.where((p) => p.kind == PlanKind.adhkar).length, 14 * 5 - 2); // fajr+dhuhr prompts passed
+      final asr = plan.firstWhere((p) => p.kind == PlanKind.alarm);
+      expect(asr.prayer, Prayer.asr);
+      expect(asr.at, DateTime(2026, 1, 15, 15, 20));
+      expect(plan.map((p) => p.id).toSet().length, plan.length);
+    });
+
+    test('iOS: 5-notification chain per alarm, capped by the 64 budget', () {
+      final plan = AlarmPlanner.plan(now: now, timesFor: times, settings: AppSettings(), ios: true);
+      final notifs = plan.where((p) => p.kind != PlanKind.alarm).toList();
+      expect(notifs.length, lessThanOrEqualTo(60));
+      final chain = notifs.where((p) => p.kind == PlanKind.chain).toList();
+      expect(chain.take(5).map((c) => c.at.minute).toList(), [30, 31, 32, 33, 34]);
+      expect(chain.every((c) => NotifIds.isScheduledRange(c.id)), isTrue);
+    });
+
+    test('alarm ids encode prayer and snooze count', () {
+      final id = AlarmPlanner.alarmId(DateTime(2026, 1, 15), Prayer.maghrib);
+      expect(AlarmPlanner.decode(id), (Prayer.maghrib, 0));
+      expect(AlarmPlanner.decode(id + 2), (Prayer.maghrib, 2));
+      expect(AlarmPlanner.decode(AlarmPlanner.testAlarmId).$1, isNull);
+      expect(id, greaterThan(0));
+      expect(id, lessThan(2147483647));
+    });
+  });
+
+  group('Interstitial frequency rules', () {
+    final first = DateTime(2026, 1, 1);
+    test('never in the first 3 days', () {
+      expect(InterstitialPolicy.shouldShow(now: DateTime(2026, 1, 3, 23), firstUse: first, checkinsSinceLast: 9), isFalse);
+      expect(InterstitialPolicy.shouldShow(now: DateTime(2026, 1, 4, 1), firstUse: first, checkinsSinceLast: 3), isTrue);
+    });
+    test('at most once every 3 check-ins', () {
+      final now = DateTime(2026, 2, 1);
+      expect(InterstitialPolicy.shouldShow(now: now, firstUse: first, checkinsSinceLast: 1), isFalse);
+      expect(InterstitialPolicy.shouldShow(now: now, firstUse: first, checkinsSinceLast: 2), isFalse);
+      expect(InterstitialPolicy.shouldShow(now: now, firstUse: first, checkinsSinceLast: 3), isTrue);
+    });
+    test('10+ minutes apart', () {
+      final now = DateTime(2026, 2, 1, 5, 30);
+      expect(InterstitialPolicy.shouldShow(now: now, firstUse: first, checkinsSinceLast: 3, lastShown: DateTime(2026, 2, 1, 5, 25)), isFalse);
+      expect(InterstitialPolicy.shouldShow(now: now, firstUse: first, checkinsSinceLast: 3, lastShown: DateTime(2026, 2, 1, 5, 20)), isTrue);
+    });
+  });
+
+  group('Wird / Khatma planner math', () {
+    test('pages per day', () {
+      expect(WirdMath.pagesPerDay(30), 21);
+      expect(WirdMath.pagesPerDay(60), 11);
+      expect(WirdMath.pagesPerDay(90), 7);
+      expect(WirdMath.pagesPerDay(604), 1);
+    });
+    test('portions cover all 604 pages exactly once', () {
+      for (final days in [7, 30, 60, 90, 100, 365]) {
+        var covered = 0;
+        var prevTo = 0;
+        for (var d = 0;; d++) {
+          final p = WirdMath.portion(days, d);
+          if (p == null) break;
+          expect(p.$1, prevTo + 1);
+          prevTo = p.$2;
+          covered += p.$2 - p.$1 + 1;
+        }
+        expect(covered, 604, reason: 'days=$days');
+        expect(prevTo, 604);
+      }
+    });
+    test('progress and completion', () {
+      final plan = WirdPlan(days: 30, start: DateTime(2026, 1, 1), completedDays: {0, 1});
+      expect(WirdMath.pagesDone(plan), 42);
+      expect(WirdMath.progress(plan), closeTo(42 / 604, 1e-9));
+      final full = WirdPlan(days: 30, start: DateTime(2026, 1, 1), completedDays: {for (var i = 0; i < 29; i++) i});
+      expect(WirdMath.effectiveDays(30), 29);
+      expect(WirdMath.finished(full), isTrue);
+      expect(WirdMath.dayIndex(plan, DateTime(2026, 1, 11)), 10);
+      expect(Dates.daysBetween(plan.start, DateTime(2026, 1, 11)), 10);
+    });
+  });
+}

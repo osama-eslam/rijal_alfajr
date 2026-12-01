@@ -1,0 +1,42 @@
+# DECISIONS (one line each)
+
+- **Religious content must be reviewed by a qualified person before release** (lib/data/adhkar_repository.dart, daily messages, alarm dua).
+- Flutter 3.50 moved Material to `package:material_ui`; all UI imports it (no `flutter/material.dart`), localizations use `material_ui` GlobalMaterialLocalizations.
+- Project path contains Arabic letters, so Gradle cannot start from it on Windows: builds run from a `subst W:` drive (see STORE_CHECKLIST / README).
+- App id lives once in `/app_identity.xcconfig` (read by Gradle as properties, `#include`d by iOS xcconfigs); Kotlin namespace stays `com.obsidianwolves.rijal_alfajr` (code package only).
+- State: four `ChangeNotifier`s in `lib/state/app_state.dart` (Settings, Progress, Quran, Wird) — `lib/state/` added to the requested structure.
+- Storage: one shared_preferences key per domain (settings, logs, meta, bookmarks, last read, wird), JSON encoded.
+- Quran text bundled verbatim as Tanzil `quran_uthmani.txt` (with its copyright block); metadata converted to compact `quran_meta.json` by `tool/generate_assets.py`.
+- Bismillah of ayah 1 (all surahs except 1 and 9) is moved into the surah header at display time only (first 4 words); stored text untouched. Surahs 95/97 use a shadda variant, handled by word count.
+- Search normalization maps superscript alef → ا, small yaa/waw → ي/و, unifies hamza forms, drops standalone ء and all tashkeel/Quranic marks; imla'i vs Uthmani spellings like الصلوة/الصلاة may still differ.
+- Reader = one continuous vertical list of the 604 Madani pages (CustomScrollView with a center key so it opens exactly at the target page); layers switch to per-ayah blocks.
+- Translation/tafsir layers: Tanzil `en.sahih` and `ar.muyassar`, bundled verbatim, loaded lazily in an isolate.
+- Fonts: Cairo (static 400/600/700/800 from Google Fonts) + Amiri Quran (google/fonts repo), OFL; licences registered in LicenseRegistry.
+- Adhkar Quranic items are rendered from the Tanzil text by reference (no hand-typed Quran); hadith adhkar typed from Hisn al-Muslim with a source under each item; no English translation of adhkar (avoid paraphrase).
+- Post-prayer adhkar notification = adhan + 30 min for each prayer (toggle, default on).
+- Late Fajr check-in (after sunrise) is saved as "late" and never counts for the mosque streak, even if "mosque" is chosen.
+- "Early" achievement = mosque check-in within 30 minutes after Fajr adhan.
+- "Comeback" achievement = a run of 3+ mosque days that starts after a gap of 3+ days.
+- Manual edits: days 1–7 before today, max 2 per rolling 7 days; edited entries are flagged `manual`.
+- Challenge progress = number of mosque-Fajr days inside [start, start+N); default start = campaign start in constants.dart (2026-12-01).
+- Alarm ids = dayIndex*100 + prayerCode*10 + snoozeCount (decodable, deterministic); test alarm id = 7.
+- Notification id ranges: chain 1e8+, Dhuhr/Isha reminders 2e8+, adhkar 3e8+, wird 400000001.
+- Android: removed plugin's USE_EXACT_ALARM (restricted Play permission) and READ_EXTERNAL_STORAGE; we use SCHEDULE_EXACT_ALARM with an explainer dialog.
+- Android reboot: alarm plugin + flutter_local_notifications boot receivers restore schedules; app also reschedules on every open/resume and any settings change.
+- iOS: max 64 pending notifications → budget 60, soonest first, alarm chains prioritised (≈2.5 days of 5-notification chains with 3 alarms; ~4 days with Fajr only). Reschedule on every open.
+- iOS: no Critical Alerts; Time-Sensitive entitlement added (`ios/Runner/Runner.entitlements`).
+- Alarm volume 0.9 with 12 s fade-in ("soft rising"); 3 generated tones, 20 s, 22.05 kHz WAV (also copied to ios/Runner/Sounds and added to the Xcode Resources phase).
+- Adding an adhan later = drop the file and add one line in `AlarmSound.all` (constants.dart).
+- Alarm screen stop challenge default = hold 3 s; snooze 5 min max 2 (configurable per prayer).
+- Show-over-lockscreen is enabled only while the alarm screen is visible (MainActivity channel), never app-wide.
+- Small native channel `rijal_alfajr/system` (Kotlin/Swift) replaces extra packages for keep-screen-on and settings deep links.
+- Ads: UMP consent → (iOS) ATT → MobileAds.initialize; `ageRestrictedTreatment: unspecified` (not child-directed; the old tagForChildDirectedTreatment is deprecated in v9).
+- Ads start only after onboarding; banners on Home, Stats, Quran index only; interstitial only after Fajr check-in (every 3rd, ≥10 min apart, not in the first 3 days).
+- Nearest mosque = Google Maps search URL (`query=mosque`) via url_launcher; Maps uses the device location itself.
+- Living sky: keyframed gradient driven by real prayer times; stars twinkle only at night (ticker stops by day); inactive tabs have TickerMode disabled.
+- Hijri date from `hijri` package (Umm al-Qura tables), month names from ARB; no local moon-sighting adjustment in v1.
+- Location default (before setup) = Cairo; manual city list = capitals of all 27 governorates + custom coordinates.
+- iOS display name "رجال الفجر"; Android label localized via res/values(-ar)/strings.xml.
+- Store screenshots are NOT generated: capture them from the APK (see checklist). Icon 512 + feature graphic generated by script.
+- Release keystore/AAB deliberately not created until the test APK is approved.
+- `flutter_animate` is kept as an allowed dependency but implicit animations were enough (no usage needed).

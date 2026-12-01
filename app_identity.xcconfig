@@ -1,0 +1,4 @@
+// SINGLE source of the app id. Read by android/app/build.gradle.kts (as a
+// properties file) and included by ios/Flutter/*.xcconfig.
+// Also update AppConstants.appId in lib/core/constants.dart (display only).
+APP_ID = com.obsidianwolves.rijalalfajr

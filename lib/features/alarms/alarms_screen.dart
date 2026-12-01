@@ -1,0 +1,259 @@
+import 'package:alarm/alarm.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../../core/constants.dart';
+import '../../core/design_system/components.dart';
+import '../../core/design_system/tokens.dart';
+import '../../core/l10n.dart';
+import '../../core/theme/app_theme.dart';
+import '../../data/models/prayer.dart';
+import '../../data/models/settings.dart';
+import '../../services/alarm_service.dart';
+import '../../state/app_state.dart';
+import 'diagnostics_screen.dart';
+
+class AlarmsScreen extends StatefulWidget {
+  const AlarmsScreen({super.key});
+
+  @override
+  State<AlarmsScreen> createState() => _AlarmsScreenState();
+}
+
+class _AlarmsScreenState extends State<AlarmsScreen> {
+  Future<List<AlarmSettings>>? _upcoming;
+
+  void _reload() {
+    if (!SettingsController.platformEnabled) return;
+    setState(() => _upcoming = Future.delayed(const Duration(milliseconds: 900), AlarmService.instance.upcoming));
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _reload();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final s = context.watch<SettingsController>();
+    final st = s.settings;
+    return Scaffold(
+      appBar: AppBar(title: Text(l.alarmsTitle)),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(Space.md, 0, Space.md, Space.xl),
+        children: [
+          for (final p in PrayerX.alarmable) AlarmConfigCard(prayer: p, onChanged: _reload),
+          SectionHeader(l.remindersTitle, icon: Icons.notifications_none_rounded),
+          GlassCard(
+            padding: EdgeInsets.zero,
+            child: Column(
+              children: [
+                SwitchListTile(
+                  title: Text(l.dhuhrReminder),
+                  subtitle: Text(l.reminderDesc),
+                  value: st.dhuhrReminder,
+                  onChanged: (v) => s.update((x) => x.copyWith(dhuhrReminder: v)),
+                ),
+                SwitchListTile(
+                  title: Text(l.ishaReminder),
+                  subtitle: Text(l.reminderDesc),
+                  value: st.ishaReminder,
+                  onChanged: (v) => s.update((x) => x.copyWith(ishaReminder: v)),
+                ),
+                SwitchListTile(
+                  title: Text(l.adhkarReminder),
+                  subtitle: Text(l.adhkarReminderDesc),
+                  value: st.adhkarReminder,
+                  onChanged: (v) => s.update((x) => x.copyWith(adhkarReminder: v)),
+                ),
+              ],
+            ),
+          ),
+          SectionHeader(l.stopChallengeTitle, icon: Icons.psychology_alt_outlined),
+          Wrap(
+            spacing: Space.xs,
+            runSpacing: Space.xs,
+            children: [
+              for (final c in StopChallenge.values)
+                AppChip(
+                  label: switch (c) {
+                    StopChallenge.none => l.stopNone,
+                    StopChallenge.hold => l.stopHold,
+                    StopChallenge.math => l.stopMath,
+                  },
+                  selected: st.stopChallenge == c,
+                  onTap: () => s.update((x) => x.copyWith(stopChallenge: c), reschedule: false),
+                ),
+            ],
+          ),
+          const SizedBox(height: Space.lg),
+          GoldButton(
+            label: l.testAlarm,
+            icon: Icons.play_circle_outline,
+            onPressed: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              await AlarmService.instance.testAlarm(
+                title: l.testAlarmTitle,
+                body: l.alarmRingTitle(l.prayerFajr),
+                stop: l.stopAlarm,
+                cfg: st.alarmFor(Prayer.fajr),
+              );
+              messenger.showSnackBar(SnackBar(content: Text(l.testAlarmScheduled)));
+            },
+          ),
+          const SizedBox(height: Space.sm),
+          OutlinedButton.icon(
+            onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const DiagnosticsScreen())),
+            icon: const Icon(Icons.healing_outlined),
+            label: Text(l.alarmNotRinging),
+          ),
+          SectionHeader(l.upcomingAlarms, icon: Icons.event_note_outlined),
+          FutureBuilder<List<AlarmSettings>>(
+            future: _upcoming,
+            builder: (context, snap) {
+              if (snap.connectionState != ConnectionState.done) return const Skeleton(height: 48, count: 3);
+              final list = (snap.data ?? []).where((a) => a.dateTime.isAfter(DateTime.now())).take(9).toList();
+              if (list.isEmpty) return EmptyState(icon: Icons.alarm_off_rounded, message: l.noUpcoming);
+              return GlassCard(
+                padding: const EdgeInsets.symmetric(vertical: Space.xs),
+                child: Column(
+                  children: [
+                    for (final a in list)
+                      ListTile(
+                        dense: true,
+                        leading: Icon(Icons.alarm, color: AppColors.of(context).accent),
+                        title: Text(() {
+                          final (p, _) = AlarmPlanner.decode(a.id);
+                          return p == null ? l.testAlarmTitle : l.alarmFor(l.prayer(p));
+                        }()),
+                        trailing: Text(l.nextScheduledAt(Fmt.shortDate(a.dateTime, context.lang), Fmt.time(a.dateTime, context.lang))),
+                      ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Per-prayer alarm configuration card (also used in onboarding).
+class AlarmConfigCard extends StatelessWidget {
+  const AlarmConfigCard({super.key, required this.prayer, this.compact = false, this.onChanged});
+  final Prayer prayer;
+  final bool compact;
+  final VoidCallback? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final s = context.watch<SettingsController>();
+    final cfg = s.settings.alarmFor(prayer);
+    final c = AppColors.of(context);
+    final t = Theme.of(context).textTheme;
+    void set(AlarmConfig n) {
+      s.update((x) => x.copyWith(alarms: {...x.alarms, prayer: n}));
+      onChanged?.call();
+    }
+
+    final adhan = s.today.of(prayer);
+    return GlassCard(
+      margin: const EdgeInsets.only(top: Space.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(prayer == Prayer.fajr ? Icons.nightlight_round : Icons.wb_twilight_rounded, color: c.accent),
+              const SizedBox(width: Space.xs),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l.alarmFor(l.prayer(prayer)), style: t.titleMedium),
+                    Text(
+                      cfg.enabled
+                          ? '${cfg.minutesBefore == 0 ? l.atAdhan : l.minutesBefore(cfg.minutesBefore)} · ${Fmt.time(adhan.subtract(Duration(minutes: cfg.minutesBefore)), context.lang)}'
+                          : l.adhanAt(Fmt.time(adhan, context.lang)),
+                      style: t.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+              Switch(value: cfg.enabled, onChanged: (v) => set(cfg.copyWith(enabled: v))),
+            ],
+          ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 250),
+            child: !cfg.enabled
+                ? const SizedBox(width: double.infinity)
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Text(l.minutesBeforeAdhan, style: t.bodySmall),
+                          Expanded(
+                            child: Slider(
+                              value: cfg.minutesBefore.toDouble(),
+                              min: 0,
+                              max: 90,
+                              divisions: 18,
+                              label: l.minutesShort(cfg.minutesBefore),
+                              onChanged: (v) => set(cfg.copyWith(minutesBefore: v.round())),
+                            ),
+                          ),
+                          SizedBox(width: 48, child: Text(l.minutesShort(cfg.minutesBefore), style: t.labelMedium)),
+                        ],
+                      ),
+                      if (!compact) ...[
+                        Wrap(
+                          spacing: Space.xs,
+                          runSpacing: Space.xs,
+                          children: [
+                            for (final snd in AlarmSound.all)
+                              AppChip(
+                                icon: Icons.music_note_rounded,
+                                label: l.soundName(snd.id),
+                                selected: cfg.sound == snd.id,
+                                onTap: () => set(cfg.copyWith(sound: snd.id)),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: Space.xs),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: CheckboxListTile(
+                                contentPadding: EdgeInsets.zero,
+                                dense: true,
+                                title: Text(l.vibrate),
+                                value: cfg.vibrate,
+                                onChanged: (v) => set(cfg.copyWith(vibrate: v)),
+                              ),
+                            ),
+                            Expanded(
+                              child: CheckboxListTile(
+                                contentPadding: EdgeInsets.zero,
+                                dense: true,
+                                title: Text(l.snooze),
+                                subtitle: Text(l.snoozeDesc, style: t.labelSmall),
+                                value: cfg.snooze,
+                                onChanged: (v) => set(cfg.copyWith(snooze: v)),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ],
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+}

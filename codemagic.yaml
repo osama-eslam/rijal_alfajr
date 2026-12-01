@@ -1,0 +1,45 @@
+# Codemagic: build, sign and upload the iOS app to TestFlight.
+# Setup (once, in codemagic.io):
+#  1. Connect this repository.
+#  2. Teams > Integrations > App Store Connect: add an API key and name it "ASC_KEY".
+#  3. Code signing identities: let Codemagic fetch/create the distribution certificate
+#     and an App Store provisioning profile for bundle id com.obsidianwolves.rijalalfajr
+#     (enable the "Time Sensitive Notifications" capability on the App ID first).
+workflows:
+  ios-testflight:
+    name: iOS → TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: ASC_KEY
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.obsidianwolves.rijalalfajr
+      vars:
+        APP_STORE_APPLE_ID: 0000000000 # REPLACE_ME: numeric Apple ID of the app in App Store Connect
+    scripts:
+      - name: Get packages
+        script: flutter pub get
+      - name: Pods
+        script: |
+          cd ios && pod install --repo-update
+      - name: Code signing settings
+        script: xcode-project use-profiles
+      - name: Tests
+        script: flutter test
+      - name: Build IPA
+        script: |
+          flutter build ipa --release \
+            --build-number=$(($(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID") + 1)) \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
