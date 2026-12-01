@@ -38,6 +38,14 @@ void main() {
       expect(StreakService.window(DateTime(2026, 2, 1, 22, 0), t), CheckinWindow.late);
     });
 
+    test('a prayer marked missed is not counted as prayed', () {
+      const missed = PrayerEntry(status: PrayerStatus.missed);
+      expect(missed.prayed, isFalse);
+      expect(missed.missed, isTrue);
+      expect(DayLog({Prayer.dhuhr: missed, Prayer.asr: const PrayerEntry(status: PrayerStatus.onTime)}).prayedCount, 1);
+      expect(PrayerEntry.fromJson(missed.toJson()).status, PrayerStatus.missed);
+    });
+
     test('late mosque check-in does not count for the streak; early flag', () {
       final late = StreakService.fajrCheckin(DateTime(2026, 2, 1, 9), t, FajrPlace.mosque);
       expect(late.status, PrayerStatus.late);

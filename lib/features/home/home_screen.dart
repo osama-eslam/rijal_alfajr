@@ -30,6 +30,7 @@ import '../settings/city_picker.dart';
 import '../settings/settings_screen.dart';
 import '../share_card/share_card_screen.dart';
 import 'app_shell.dart';
+import 'my_prayers_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -78,6 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: Space.md),
               if (s.settings.location == null) const FadeSlideIn(child: _LocationBanner()),
               const FadeSlideIn(delay: 1, child: _FajrCard()),
+              const FadeSlideIn(delay: 2, child: MyPrayersCard()),
               const FadeSlideIn(delay: 2, child: _QuickActions()),
               const FadeSlideIn(delay: 3, child: _DailyMessage()),
               const SupportCard(),
@@ -162,9 +164,12 @@ class _Hero extends StatelessWidget {
             ),
           ],
         ),
-        const Spacer(),
-        const _CountdownRing(),
-        const Spacer(),
+        const Expanded(
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: Space.xs),
+            child: FittedBox(fit: BoxFit.scaleDown, child: _CountdownRing()),
+          ),
+        ),
         Wrap(
           alignment: WrapAlignment.center,
           spacing: Space.xs,

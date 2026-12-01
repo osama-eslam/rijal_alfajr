@@ -212,7 +212,7 @@ class AdhkarRepository {
 /// An-Nisa 4:103, copied verbatim from the bundled Tanzil text (verified by a test).
 class PrayerAyah {
   PrayerAyah._();
-  static const String text = 'إِنَّ ٱلصَّلَوٰةَ كَانَتْ عَلَى ٱلْمُؤْمِنِينَ كِتَٰبًا مَّوْقُوتًا';
+  static const String text = 'إِنَّ ٱلصَّلَوٰةَ كَانَتْ عَلَى ٱلْمُؤْمِنِينَ كِتَٰبًا مَّوْقُوتًا';
   static const Source source = Source('النساء ٤:١٠٣', 'An-Nisa 4:103');
 }
 

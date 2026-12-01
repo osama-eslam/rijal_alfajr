@@ -68,6 +68,11 @@ void main() {
       expect(repo.searchSurah('seen').map((s) => s.number), contains(36));
     });
 
+    test('prayer ayah and waking dua are verbatim', () {
+      expect(repo.text(const AyahRef(4, 103)).endsWith(PrayerAyah.text), isTrue);
+      expect(AdhkarRepository.wakeDua, 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ');
+    });
+
     test('adhkar Quran references resolve inside the bundled text', () {
       for (final list in [AdhkarRepository.afterPrayer, AdhkarRepository.morning, AdhkarRepository.evening]) {
         for (final d in list.where((d) => d.quran != null)) {
